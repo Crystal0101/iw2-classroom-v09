@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fc">
+<title>门诊药房 · 设备导览与原版课堂</title>
+<meta name="description" content="从信息录入到螺旋滑道出药，点选部件，逐步查看库发一体机的三维动画。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="script" fetchpriority="high" href="./course.js">
+<link rel="preload" as="image" href="./images/867be842eaf981ed.webp">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--blue:#225ee4;--ink:#14243a;--muted:#566a84;--line:#dce5f0;--pale:#edf4ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#f4f7fb}
+body,h1,h2,h3,p{margin:0}
+body{min-width:300px;-webkit-text-size-adjust:100%}
+button,input,a{color:inherit;font:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;cursor:pointer;font-weight:550;font-size:.91rem;padding:0 13px;min-height:42px;border-radius:10px;transition:background .14s,color .14s,box-shadow .14s;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #548cf9;outline-offset:2px}
+button:disabled{opacity:.36;cursor:default}
+button[aria-pressed=true],.light{color:var(--blue)}
+button.primary{background:var(--blue);color:white;box-shadow:0 3px 6px #2153bb20}
+[hidden]{display:none!important}
+i{flex:none;display:inline-flex;align-items:center;justify-content:center}
+i svg{width:20px;height:20px}
+.wrap{width:min(96%,1580px);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+.head,.identity,.viewbar,.modes,.directory,.controls,.actions,#tip,.notice,#caption>div{display:flex;align-items:center}
+.head{height:76px;gap:14px}
+.identity{gap:14px;margin-right:auto}
+h1{font-size:1.37rem;font-weight:700;letter-spacing:.035em}
+.identity span{border-left:1px solid #ced8e5;padding-left:16px;color:#49617c;font-size:1rem}
+.light{color:#435975}
+.head .primary{padding:0 18px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(308px,25%,386px);gap:16px 22px;padding:24px 0 14px}
+#player,aside{min-width:0;border-radius:20px;background:white;border:1px solid var(--line);box-shadow:0 6px 24px #254b8008;overflow:hidden}
+#player{display:flex;flex-direction:column}
+#stage{flex:1;position:relative;isolation:isolate;min-height:clamp(420px,calc(100dvh - 346px),850px);background:radial-gradient(ellipse at 52% 31%,#fcfeff 0%,#e7effa 54%,#d6e3f3 104%);user-select:none}
+#stage:before{position:absolute;inset:0;content:"";background-image:linear-gradient(90deg,#7393bf14 1px,transparent 1px),linear-gradient(#7393bf14 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#0004,transparent 40%,#000c);-webkit-mask-image:linear-gradient(#0004,transparent 40%,#000c)}
+#canvasWrap,#pins{position:absolute;inset:0}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.viewbar{position:absolute;z-index:2;left:20px;right:20px;top:18px;justify-content:space-between;pointer-events:none}
+.viewbar>*,#tools,#tip{background:#ffffffed;border:1px solid #fff;box-shadow:0 3px 12px #2038540e,0 1px 3px #34527f0d;border-radius:12px;pointer-events:auto}
+.modes{padding:4px;gap:2px}
+.modes button{min-height:36px;border-radius:8px;color:#475b75}
+.modes [aria-pressed=true]{background:#e6efff;color:#155adb}
+.modes svg,#focus svg{width:18px;height:18px}
+#focus{min-height:44px}
+#tools{position:absolute;right:20px;top:51%;transform:translateY(-50%);display:grid;padding:3px}
+#tools button{padding:0;width:40px;color:#364e6c;min-height:42px}
+#tools button[aria-pressed=true]{color:var(--blue);background:var(--pale)}
+#tools button:nth-child(2){position:relative;margin-bottom:6px}
+#tools button:nth-child(2):after{position:absolute;bottom:-4px;left:7px;right:7px;height:1px;background:var(--line);content:""}
+#tip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:.84rem;white-space:nowrap;color:#4a627d;border-radius:24px;padding:7px 14px;gap:7px;pointer-events:none;background:#ffffffc9}
+#tip svg{width:17px;height:17px}
+#load{position:absolute;inset:42% 0 auto;text-align:center;color:var(--muted);pointer-events:none}
+#compat{position:absolute;bottom:10px;left:10px;color:#415d78;font-size:.78rem}
+#pins{pointer-events:none}
+#marker{position:absolute;pointer-events:none;top:0;left:0;border:2px solid #ffb235;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 9px #81561150;background:#ff970811}
+#demo{position:absolute;bottom:18px;left:50%;width:max-content;max-width:94%;transform:translateX(-50%);background:#fff;border:1px solid #d6e3f5;border-radius:13px;box-shadow:0 6px 25px #0f315625;pointer-events:none;padding:10px 14px}
+#demoHead{font-size:.83rem;color:#324b69;font-weight:600}
+#demoRows{margin-top:6px;display:flex;gap:8px}
+#demoRows span{font-size:.88rem;padding:4px 10px;border-radius:7px;background:#f1f4f9;color:#506278}
+#demoRows .on{background:#1a5de6;color:white}
+#demoRows .past{background:#e8f5f4;color:#176e67}
+@media(max-width:520px){#demo{bottom:9px;padding:7px 9px}#demoRows{gap:4px}#demoRows span{padding:4px 6px;font-size:.8rem}}
+@media(max-height:430px){#demo{bottom:3px}#demoHead{display:none}}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:36px;color:#1d3556;font-size:.9rem;white-space:nowrap;background:white;padding:5px 12px 5px 9px;box-shadow:0 3px 12px #0d387c20;border:1px solid #bdcff1;border-radius:20px;gap:7px;will-change:transform}
+.pin i{color:var(--blue)}
+.pin svg{width:17px;height:17px}
+.leader{position:absolute;left:0;top:0;width:1.5px;transform-origin:top;background:#3075e0;box-shadow:0 0 1px white}
+.dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#2b70f1;border:2px solid white;box-shadow:0 0 0 5px #266ff833,0 0 8px #174ccc70}
+.console{padding:20px 26px 19px}
+#counter{color:var(--blue);font-weight:650;font-size:.81rem;letter-spacing:.055em;line-height:24px;background:#eaf2ff;border-radius:6px;padding:1px 9px;font-variant-numeric:tabular-nums}
+#caption>div{gap:11px}
+#key{font-size:1.13rem}
+#line{font-size:1rem;color:#425673;margin:7px 0 2px;min-height:3em}
+.track{position:relative;height:28px;margin:0 7px 4px;--pct:0%}
+.rail,#marks{position:absolute;top:calc(50% - 3px);height:6px;left:0;right:0;border-radius:6px}
+.rail{background:#dce6f4}
+#progress{display:block;width:var(--pct);background:var(--blue);height:100%;border-radius:6px}
+#marks b{position:absolute;top:0;width:3px;height:100%;background:white}
+#seek{position:absolute;width:calc(100% + 16px);margin:0;inset:0 auto 0 -8px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none}
+#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;background:#2465ef;border-radius:50%;box-shadow:0 1px 6px #13439945;border:2px solid white}
+#seek::-moz-range-thumb{width:13px;height:13px;border:2px solid white;background:var(--blue);border-radius:50%}
+.controls{gap:5px}
+.controls button{padding:0;min-width:42px}
+.controls button i svg{width:22px;height:22px}
+#play{border-radius:50%;min-height:46px;width:46px;margin-right:6px}
+#clock{margin-left:8px;font-variant-numeric:tabular-nums;font-size:.92rem;color:#4d617c}
+#clock b{color:var(--ink)}
+.space{flex:1}
+#speed{font-size:1rem;padding:0 7px}
+aside{display:flex;flex-direction:column;padding:0 16px}
+.directory{justify-content:space-between;padding:21px 6px 18px;border-bottom:1px solid var(--line)}
+h2{font-size:1.23rem;font-weight:650}
+#summary,.duration,.step time{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+#chapters{padding:12px 0;flex:1}
+.chapter{margin:3px 0;border:1px solid transparent;border-radius:14px;overflow:hidden}
+.chapter.active{border-color:#cde0ff;background:#f1f6ff}
+.module{padding:12px;width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:1rem;min-height:68px}
+.module>i{width:39px;height:39px;color:#455e7d;background:#f0f4fa;border-radius:11px}
+.module>i svg{width:22px;height:22px}
+.active .module{color:var(--blue)}
+.active .module>i{color:white;background:var(--blue)}
+.duration{margin-left:auto;font-weight:450}
+.steps{padding:0 9px 10px}
+.step{width:100%;text-align:left;justify-content:flex-start;color:#45607c;position:relative;font-size:.92rem;font-weight:450;padding:0 11px 0 15px;gap:12px;min-height:39px}
+.step:before{content:"";height:7px;width:7px;border:2px solid #b1c6e5;border-radius:50%;box-sizing:border-box}
+.step time{margin-left:auto}
+.step[aria-current=true]{background:white;color:#1659d8;box-shadow:0 2px 8px #1c3b780b;font-weight:600}
+.step[aria-current=true]:before{background:#296cf4;border-color:#296cf4;box-shadow:0 0 0 4px #dbe8ff}
+.step[aria-current=true] time{color:inherit}
+.footer{padding:15px 4px 19px;border-top:1px solid var(--line)}
+.footer button{width:100%;min-height:48px;font-size:1rem}
+.notice{grid-column:1/-1;gap:7px;font-size:.84rem;color:#596d86;padding:0 4px;align-items:flex-start}
+.notice svg{width:17px}
+dialog{border:0;color:inherit;max-width:min(440px,92vw);padding:0;border-radius:20px;box-shadow:0 18px 100px #082a5950}
+dialog::backdrop{background:#0d203d73;backdrop-filter:blur(4px)}
+.modal{padding:26px;position:relative}
+#close{position:absolute;right:11px;top:14px}
+#guide h3,#manual h3{font-size:1rem;margin:19px 0 3px}
+#detail{margin-left:auto;font-size:.87rem;color:var(--blue);min-height:32px;padding:0 5px}
+#detail svg{width:16px;height:16px}
+#ref{margin:16px 0;font-size:.84rem;color:#536f97}
+#replay{width:100%}
+@media(max-width:500px){#detail i{display:none}#detail{font-size:.83rem;white-space:nowrap}#caption>div{gap:6px}#key{font-size:.97rem}}
+@media(max-width:360px){#detail{padding:0}#counter{padding:1px 5px}}
+.modal p{color:var(--muted);font-size:.95rem}
+#sharing{text-align:center}
+#sharing .modes{margin:16px auto 8px;justify-content:center}
+#qr{display:block;width:min(240px,65vw)!important;max-width:100%;height:auto!important;aspect-ratio:1;margin:auto}
+#address{width:100%;margin:12px 0;padding:10px;border-radius:8px;border:1px solid var(--line);color:#3e5471}
+.actions{gap:10px}
+@media(max-width:430px){.modal{padding:24px 17px 18px}.actions>*{padding-inline:7px}.modal{width:min(92vw,406px)}}
+.actions>*{flex:1}
+#save{background:var(--pale);color:var(--blue)}
+#toast{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#132743ed;color:white;padding:10px 16px;border-radius:12px;z-index:50;max-width:90%;width:max-content;pointer-events:none;font-size:.9rem}
+body.big{overflow:hidden}
+.big #player,#player:fullscreen{position:fixed;inset:0;z-index:10;height:100%;height:100dvh;width:100%;border-radius:0;border:0}
+.big #stage,#player:fullscreen #stage{min-height:0}
+.big .console{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(hover:hover){button:not(:disabled):hover,a:hover{background:#eaf2ff;color:#215bce}button.primary:hover{background:#174bbc;color:white}.pin:hover{box-shadow:0 2px 12px #1e63ee45}}
+@media(max-width:1080px){main.wrap{gap:14px;grid-template-columns:minmax(0,1fr) 295px}aside{padding:0 11px}.console{padding:16px 19px}.viewbar{left:13px;right:13px;top:13px}#tools{right:12px}.modes button{padding:0 10px}}
+@media(max-width:880px){
+.wrap{width:min(96%,760px)}main.wrap{grid-template-columns:1fr;padding-top:14px}
+.head{height:63px;gap:6px}.identity{gap:9px}.identity svg{width:32px;height:35px}h1{font-size:1.18rem}
+#stage{min-height:0;height:clamp(345px,49vh,530px);flex:auto}
+.big #stage{height:auto}
+#help span{display:none}.directory{padding:14px 6px 12px}.module{min-height:56px;padding:9px 12px}
+#chapters{padding:6px 0}.notice{padding:0 5px calc(env(safe-area-inset-bottom) + 12px)}
+}
+@media(max-width:580px){
+.wrap{width:100%}.head{padding:0 12px;height:59px}.identity span{display:none}
+.head button{padding:0 9px;gap:5px;font-size:.88rem;min-height:38px}.head .primary{padding:0 12px}.head button svg{width:18px}
+main.wrap{padding-top:0;gap:10px}#player{border-radius:0;border-width:0 0 1px}aside{border-radius:14px;margin:0 9px}
+#stage{height:clamp(290px,42svh,405px)}
+#focus{padding:0;width:40px;min-height:40px}#focus span{display:none}.modes{padding:3px}.modes button{min-height:32px;font-size:.85rem;gap:5px;padding:0 9px}
+#tools{right:8px;padding:2px}#tools button{width:34px;min-height:36px}#tools svg{width:18px}
+#tip{font-size:.78rem;padding:5px 10px;bottom:11px}
+#compat{top:59px;bottom:auto}
+.pin{font-size:.82rem;gap:4px;min-height:33px;padding:4px 9px}.pin svg{width:15px}
+.console{padding:13px 15px 12px}#key{font-size:1.02rem}#line{font-size:.95rem;min-height:3em}
+#counter{font-size:.76rem}.controls{gap:1px}.controls button{min-width:37px;min-height:40px}.controls button i svg{width:19px;height:19px}
+#play{width:40px;min-height:40px;margin-right:3px}#clock{font-size:.81rem;margin-left:3px}#speed{padding:0 5px;font-size:.88rem}
+.track{margin-bottom:0}h2{font-size:1.08rem}.notice{margin:0 10px;font-size:.8rem}
+}
+@media(max-width:360px){.controls button{min-width:31px}#clock{font-size:.74rem}.console{padding-inline:10px}.head{padding:0 6px}.module{gap:9px}.identity{gap:5px}}
+@media(max-height:550px) and (orientation:landscape){
+.big #player{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,300px)}
+.big .console{display:flex;flex-direction:column;justify-content:center;padding:12px}
+.big #stage{height:100%}.big .controls{flex-wrap:wrap}.big .controls button{min-width:31px}.big .space{display:none}
+.big #tip,.big #focus span,.big .modes i{display:none}.big .modes button{font-size:.83rem;padding:0 6px}
+}
+#study{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 17px;background:#fff;border-bottom:1px solid var(--line)}
+#study .modes{display:flex;background:#edf2fa;border-radius:12px}
+#study [aria-pressed=true]{color:#134ab8;background:white;box-shadow:0 1px 4px #0d24491c}
+#study small{color:var(--muted);font-size:.84rem}
+#theater{position:relative;background:#0b2033;display:flex;flex:1;min-height:0;justify-content:center;align-items:center}
+#film{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:100%}
+#tapPlay{position:absolute;inset:0;width:100%;height:100%;color:white;justify-content:start;align-items:end;padding:0 0 15% 5%;border-radius:0;background:none}
+#tapPlay span{display:flex;gap:9px;align-items:center;border-radius:100px;min-height:44px;padding:8px 18px;background:#0b2239e6;border:1px solid #fff9;box-shadow:0 2px 14px #00182933}
+#tapPlay.running span{display:none}
+#tapPlay:hover span{background:#114dcc}
+#theater.waiting #tapPlay:after{content:'正在加载视频…';position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:#061e36db;color:#fff;padding:8px 12px;border-radius:10px}
+#theater:not([hidden])+ #stage{visibility:hidden;position:absolute;top:0;left:0;width:1px;height:1px;min-height:0;pointer-events:none;overflow:hidden}
+.big #theater{overflow:hidden}
+.big #film{position:absolute;inset:0;height:100%}
+@media(max-width:580px){#study{padding:9px 10px;gap:5px}#study .modes button{gap:6px;font-size:.86rem}#study small{font-size:.75rem}#tapPlay span{font-size:.8rem;min-height:35px;padding:6px 11px}#tapPlay svg{width:16px;height:16px}#tapPlay{padding:0 0 13% 4%}}
+@media(max-width:370px){#study .modes button{padding:0 6px}#study small{max-width:76px;line-height:1.25}}
+@media(max-height:550px) and (orientation:landscape){.big #study{grid-column:1;grid-row:1;z-index:1;padding:3px 8px}.big #study small{display:none}.big .console{grid-column:2;grid-row:1/span 2}.big #player{grid-template-rows:44px 1fr}.big #stage,.big #theater{grid-column:1;grid-row:2}}
+@media(min-width:881px) and (max-height:900px){
+ .head{height:59px}main.wrap{padding-top:13px;gap:10px 18px}#study{padding-block:6px}
+ .directory{padding-block:12px}.module{min-height:52px;padding:7px 10px}.step{min-height:32px}
+ #chapters{padding-block:5px}.footer{padding-block:9px}.footer button{min-height:40px}
+ .console{padding:10px 18px 11px}#line{margin-top:3px;font-size:.94rem}
+ #stage{min-height:clamp(320px,calc(100dvh - 328px),560px)}
+ #theater{min-height:clamp(300px,calc(100dvh - 328px),560px)}
+ #film{position:absolute;height:100%;inset:0}
+ #tapPlay{padding-bottom:11%}
+}
+#practice{margin-left:auto;min-height:32px;background:#e7f6f4;color:#066b64;font-size:.86rem;padding-inline:9px;white-space:nowrap}
+#detail{margin-left:0}
+#review h2{font-size:1.1rem}
+#ask{margin:18px 0 12px;line-height:1.55;font-size:1.05rem}
+#answers{display:grid;gap:8px;margin-bottom:14px}
+#answers button{justify-content:flex-start;text-align:left;border:1px solid #d4e1ee;padding-block:8px;min-height:48px;background:#f6f9fd}
+#answers .right{color:#086454;background:#e0f8f1;border-color:#57b299}
+#answers .wrong{color:#813815;background:#fff0e6;border-color:#e9a76c}
+#basis{font-size:.8rem;margin-top:6px}
+#returnToStep{width:100%;margin-top:15px}
+@media(max-width:580px){#caption>div{flex-wrap:wrap;gap:5px}#practice{padding-inline:6px;font-size:.79rem}#detail{padding:0 2px;font-size:.79rem}#key{font-size:.91rem}#counter{padding-inline:5px}}
+@media(max-width:355px){#caption #counter{display:none}}
+@media(min-width:881px) and (max-width:1080px){#caption>div{gap:5px}#key{font-size:1.01rem}}
+@media(max-height:550px) and (orientation:landscape){.big #caption>div{flex-wrap:wrap}}
+
+#indexTabs,#pages{display:grid;gap:4px;padding:4px;border-radius:11px;background:#eff4fb}
+#indexTabs{grid-template-columns:1fr 1fr;margin:10px 0 0}
+#indexTabs button,#pages button{min-height:35px;color:#486380;border-radius:8px}
+#indexTabs [aria-pressed=true],#pages [aria-pressed=true]{color:#154fc7;background:white;box-shadow:0 1px 4px #1a426c22}
+#lab{color:#105bc8;white-space:nowrap}
+#screenIndex{padding:6px 0;flex:1}
+#screenIndex>div{display:flex;align-items:center;padding:5px 0;border-bottom:1px solid #edf2f8}
+#screenIndex button:first-child{display:flex;flex:1;justify-content:flex-start;gap:8px;min-height:47px;padding:0 7px}
+#screenIndex span,#screenIndex time{font-size:.76rem;color:#59718c;font-variant-numeric:tabular-nums}
+#screenIndex b{font-size:.9rem}#screenIndex time{margin-left:auto}
+#screenIndex button:last-child{font-size:.81rem;min-height:36px;color:#1252be;padding:0 10px}
+#screenIndex [aria-current=true]{background:#e9f1ff;color:#1956c2}
+#filmHot{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+#theater.hasPage #tapPlay span{display:none}
+#filmHot .spot,#zones .spot{position:absolute;pointer-events:auto;min-width:0;min-height:0;padding:0;display:block;border-radius:4px;background:transparent;touch-action:manipulation}
+#zones .spot:focus-visible,#filmHot .spot:focus-visible{outline:3px solid #ffb244;outline-offset:1px}
+@media(hover:hover){#filmHot .spot:hover,#zones .spot:hover{background:#51dfed29;box-shadow:inset 0 0 0 2px #22e2ea,0 0 0 1px #03334180}}
+#drill{width:min(1540px,97vw);max-width:97vw;max-height:96vh;max-height:96dvh;margin:auto;padding:16px 20px 18px;border-radius:19px;background:#fff;overflow:auto;overscroll-behavior:contain}
+body:has(#drill[open]){overflow:hidden}
+.dhead,.dhead>div,.taskTop,#toolbar{display:flex;gap:12px;align-items:center}
+.dhead,.taskTop{justify-content:space-between}
+.dhead{margin:0 0 10px}.dhead strong{font-size:1.22rem}
+#labCount{font-size:.87rem;color:#12624f;background:#e1f7ed;border-radius:30px;padding:4px 10px}
+#dismiss{color:#305270;background:#eff4fa;min-height:38px}
+#pages{grid-template-columns:repeat(10,1fr);margin:0 auto 14px}
+#pages button{padding:0 3px;font-size:.9rem;gap:3px;white-space:nowrap}
+#pages .finished:after{content:'✓';color:#067261;font-weight:700}
+.dbody{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,338px);align-items:start}
+.practiceScene{min-width:0;border-radius:13px;overflow:hidden;background:#0f2237;color:white}
+#toolbar{padding:6px 12px 6px 18px;gap:6px}
+#toolbar strong{margin-right:auto}
+#toolbar button{color:#f7fbff;min-height:34px;background:#243c57;padding:0 12px;font-size:.86rem;border-radius:7px}
+#toolbar button[aria-pressed=true],#toolbar button:hover{background:#2b619c}
+#viewport{overflow:auto;min-height:1px;aspect-ratio:16/9;background:#091321;scrollbar-width:thin}
+#replica{position:relative;width:100%;aspect-ratio:16/9}
+#replicaImg{display:block;width:100%;height:auto}
+#evidence{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5%;background:#101d2d}
+#evidence img{display:block;width:88%;height:39%;object-fit:contain}
+#viewport.zoomed #replica,#viewport.zoomed #evidence{width:max(172%,1060px);height:auto;aspect-ratio:16/9}
+#scope{color:#bed0df;text-align:center;padding:8px;font-size:.8rem}
+#taskBox{display:flex;flex-direction:column;padding:17px;background:#f4f8fd;border:1px solid #dde7f2;border-radius:13px;min-width:0;gap:10px}
+#taskNum{font-size:.9rem;color:#165bcf;font-weight:650}
+#revisit{min-height:31px;font-size:.81rem;padding:0 5px;color:#49617c}
+#taskBox h2{font-size:1.13rem;line-height:1.48;color:#112c4b}
+.direction{font-size:.86rem;color:#4e6682}
+#choices{display:grid;gap:7px;counter-reset:choice}
+#choices button{background:white;border:1px solid #d8e4f0;color:#203956;justify-content:flex-start;text-align:left;padding:7px 10px;gap:9px;counter-increment:choice;line-height:1.28}
+#choices button:before{content:counter(choice,upper-alpha);color:#486485;background:#f0f5fb;min-width:25px;text-align:center;border-radius:6px;font-size:.8rem;padding:4px 0}
+#choices button:hover{border-color:#2366de}
+#feedback{color:#86521b;line-height:1.56;font-size:.91rem;min-height:3.1em}
+#choices button.right,#feedback.right{color:#09604d}
+#choices button.right{border-color:#11a87c;background:#dbfcf0}
+#choices button.miss,#feedback.miss{color:#9a3d20}
+#choices button.miss{background:#fff0e9;border-color:#ee8d6e}
+#zones .spot.right,#zones .spot.hint,#zones .spot.miss{background:#ffac3025;box-shadow:inset 0 0 0 3px #ffad45,0 0 0 2px #201a07;z-index:1}
+#zones .spot.right{background:#29edbd28;box-shadow:inset 0 0 0 3px #20f2b5,0 0 0 2px #013229}
+#zones .spot.miss{background:#ee601b20;box-shadow:inset 0 0 0 3px #ff785d,0 0 0 2px #52131a}
+#advance:not(.primary){background:#e0ecff;color:#134cb4}
+#watch{color:#174e9f;min-height:38px}
+@media(min-width:881px){
+ #screenIndex,#chapters{overflow-y:auto;scrollbar-width:thin}#chapters{padding:7px 0}
+ body:not(.big) #player,aside{height:clamp(580px,calc(100dvh - 152px),930px)}
+ #film{position:absolute;height:100%;inset:0}
+ #screenIndex>div{padding:1px 0}#screenIndex button:first-child{min-height:clamp(38px,5.1dvh,57px)}
+ .directory{padding:13px 6px}.footer{padding-block:10px}.module{min-height:50px}
+ #theater:not([hidden]){min-height:0;aspect-ratio:auto;flex:1 1 0}
+ #stage{min-height:0}
+}
+@media(min-width:881px) and (max-height:900px){
+ body:not(.big) #player,aside{height:clamp(545px,calc(100dvh - 120px),780px)}
+ .module{min-height:40px;padding:4px 9px}.module>i{width:29px;height:29px;border-radius:8px}
+ .module>i svg{width:18px;height:18px}.chapter{margin:1px 0}.step{min-height:29px;font-size:.88rem}.steps{padding-bottom:5px}
+ .directory{padding-block:8px}#indexTabs{margin-top:6px}#chapters{padding-block:4px}
+ .footer{padding-block:6px}.footer button{min-height:37px}#screenIndex{padding-block:2px}
+ #study{padding:4px 10px}.track{height:21px;margin-bottom:1px}.console{padding:7px 16px}
+ .controls button,#detail{min-height:34px}#play{min-height:38px;width:38px;min-width:38px}
+}
+@media(min-width:881px) and (max-height:810px){
+ body:not(.big) #theater:not([hidden])~.console #line{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+ #screenIndex button:first-child{min-height:clamp(35px,5.44dvh,43px)}
+ #indexTabs button{min-height:32px}.directory{padding-block:6px}.head{height:53px}
+}
+#filmHot .glass{border:1.5px solid #61f9dd;box-shadow:0 0 0 1px #133651b0,0 0 8px #57f1cd45}
+#filmHot .glass:focus-visible,#filmHot .glass:hover{background:#17588542;outline:2px solid #ffc152}
+
+@media(max-width:1140px){#study small{display:none}#taskBox{padding:12px;gap:8px}.dbody{gap:10px}#pages button{font-size:.82rem}#pages{grid-template-columns:repeat(5,1fr)}#drill{padding:12px}}
+@media(max-width:880px){
+ #theater{aspect-ratio:16/9;flex:0 0 auto}.big #theater{aspect-ratio:auto;flex:1 1 0}
+ .dbody{display:block}#taskBox{margin-top:10px}#choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #choices button{font-size:.84rem;padding:6px;gap:6px}#feedback{min-height:auto}#toolbar{padding:5px 10px}
+ #drill{width:100vw;max-width:100vw;max-height:100vh;max-height:100dvh;border-radius:10px}
+}
+@media(max-width:580px){
+ #study{padding:7px 8px}#study .modes{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ #study .modes button{white-space:nowrap;gap:4px;padding:0 3px}
+ #pages button{font-size:.75rem;padding:0;white-space:normal;line-height:1.18}
+ #pages{margin-bottom:8px;gap:3px;padding:3px}#drill{padding:8px 7px max(10px,env(safe-area-inset-bottom))}
+ .dhead{margin-bottom:6px}.dhead strong{font-size:1.03rem}.dhead>div{gap:6px}#labCount{font-size:.74rem;padding:3px 7px}
+ #dismiss,#toolbar button{font-size:.79rem;gap:4px;padding:0 9px}#toolbar strong{font-size:.85rem}#scope{font-size:.72rem;padding:5px}
+ #choices button:before{display:none}#choices button{justify-content:center;text-align:center}
+ #taskBox{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:7px}#taskBox h2{font-size:1rem}
+ #taskBox>*{grid-column:1/-1}#taskBox #advance,#taskBox #watch{grid-column:auto}#feedback:empty{display:none}
+ #watch,#advance{font-size:.83rem;padding:0 5px}.direction{font-size:.8rem}
+ #viewport.zoomed{aspect-ratio:1.4}
+}
+@media(max-width:370px){#study .modes i{display:none}#screenIndex button:first-child{gap:4px}}
+@media(min-width:881px) and (max-height:810px){#drill{padding:9px 12px}.dhead{margin-bottom:6px}#pages{grid-template-columns:repeat(10,1fr);margin-bottom:8px}#taskBox{gap:7px;padding:12px}.practiceScene{width:min(100%,calc((96dvh - 201px)*16/9));margin:auto}#toolbar{padding-block:4px}}
+@media(min-width:881px) and (max-height:590px){.practiceScene{width:100%}}
+
+#offlineFlag{font-size:.9rem;background:#e3f7ef;padding:6px 12px;color:#10684f;border-radius:10px;font-weight:600;white-space:nowrap}
+body:not(.ready) main,body:not(.ready) #help,body:not(.ready) dialog{display:none!important}
+#preview{max-width:890px;width:94%;margin:24px auto;padding:clamp(16px,3vw,34px);background:white;border:1px solid #d6e4f3;border-radius:18px}
+#preview h2{font-size:1.25rem;color:#174984;margin:0 0 10px}
+#preview p{line-height:1.65;margin-bottom:10px;font-size:1rem;color:#27405d}
+#preview video{width:100%;display:block;min-height:1px;aspect-ratio:16/9;border-radius:8px;background:#102e48}
+#preview .muted{font-size:.93rem;color:#506680;margin:14px 0 0}
+@media(max-width:390px){#offlineFlag{font-size:.79rem;padding:5px 9px}}
+#preview audio{display:block;width:100%;margin:18px 0}
+#film{display:block;object-fit:contain}
+#audioBox{display:flex;align-items:center;gap:15px;border-bottom:1px solid #e0e8f4;padding:0 0 10px;margin:0 0 9px}
+#audioButtons{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:7px;min-width:335px}
+#audioButtons button{white-space:nowrap;border-radius:9px;padding:0 12px;min-height:40px;font-weight:600}
+#audioButtons button:not(.primary){color:#1650ad;background:#edf4ff}
+#audioButtons button:not(.primary):hover{color:#124b94;background:#dceaff}
+#audioState{font-size:.84rem;color:#43617c;line-height:1.42}
+#audioState.warning{color:#a04213;font-weight:600}
+@media(min-width:881px) and (max-height:850px){
+ #audioBox{padding-bottom:6px;margin-bottom:6px}
+ #audioButtons button{min-height:35px}
+}
+@media(max-width:1100px){
+ #audioBox{gap:8px}#audioButtons{min-width:295px}
+ #audioButtons button{padding-inline:9px;font-size:.86rem}#audioState{font-size:.79rem}
+}
+@media(max-width:640px){
+ #audioBox{display:block;margin-bottom:10px;padding-bottom:7px}
+ #audioButtons{min-width:0;gap:7px}#audioButtons button{font-size:.93rem;padding-inline:3px;min-height:44px}
+ #audioState{margin-top:6px;text-align:center;font-size:.8rem}#offlineFlag{font-size:.79rem;padding-inline:8px}
+}
+@media(max-width:365px){#audioButtons button{font-size:.83rem}.head{gap:5px}#offlineFlag{font-size:.73rem;padding-inline:6px}}
+@media(max-height:550px) and (orientation:landscape){.big #audioBox{display:block}.big #audioButtons{min-width:0;gap:3px}.big #audioButtons button{min-height:34px;padding:0 2px;font-size:.77rem}.big #audioState{font-size:.72rem;margin-top:3px}.big .console{overflow:auto;justify-content:start}}
+
+#preview{max-width:760px;width:calc(100% - 20px);margin:12px auto 24px;padding:clamp(12px,3vw,24px);border-radius:16px}
+#preview[hidden],.ready #preview{display:none!important}
+#preview .mark8{color:#1558c0;font-weight:650;font-size:.8rem;letter-spacing:.09em}
+#preview h2{font-size:1.35rem;color:#102d53;margin:.32em 0}
+#preview p{margin:.4em 0 .8em;line-height:1.65;font-size:.94rem}
+#preview .note8{font-size:.83rem;color:#536984}
+#preview audio{margin:10px 0 12px;width:100%}
+#preview input{accent-color:#145fdf}
+#preview .pick8{position:absolute;opacity:0;width:1px;height:1px}
+#preview .tab8{display:inline-block;box-sizing:border-box;width:50%;text-align:center;line-height:44px;border-bottom:2px solid #dce5f2;color:#41587b;font-weight:650;cursor:pointer}
+#preview .pick8:checked+.tab8{background:#ecf4ff;color:#1257c8;border-bottom-color:#2069ea}
+#preview .pick8:focus-visible+.tab8{outline:2px solid #145fdf}
+#pages8:checked~.quiz8,#quiz8:checked~.pages8{display:none}
+#preview details{border-bottom:1px solid #dce5f2;margin:0}
+#preview summary{font-weight:650;line-height:1.4;cursor:pointer;padding:16px 4px;color:#183d6e}
+#preview summary time{float:right;color:#59728e;font-weight:500;font-size:.87rem;font-variant-numeric:tabular-nums}
+#preview summary span{color:#1a61ca;margin-right:.6em;font-size:.84rem}
+#preview img{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0 8px}
+#preview figure{margin:4px 0 20px}
+#preview h3{font-size:1rem;color:#153256;margin:10px 0}
+#preview h3 time{display:inline-block;color:#1760c8;margin-right:.5em;font-variant-numeric:tabular-nums;font-size:.82rem}
+#preview fieldset{padding:0 0 14px;margin:18px 0;border:0;min-width:0}
+#preview legend{color:#143259;font-weight:600;line-height:1.5;padding:0}
+#preview .option8{display:block;padding:11px;margin:6px 0;border-radius:9px;background:#f3f7fc;cursor:pointer;color:#17385d}
+#preview .option8 input{width:18px;height:18px;vertical-align:middle;margin:0 9px 2px 0}
+#preview .option8 span{display:none;padding:5px 0 0 27px;color:#a2480d;font-size:.91rem;line-height:1.6}
+#preview .option8 input:checked~span{display:block}
+#preview .option8 input:checked~b{color:#164eb5}
+#preview .option8 b{font-weight:550}
+#preview .ok8 span{color:#05674e}
+#preview .foot8{padding-top:12px}
+@media(max-width:360px){#preview .tab8{font-size:.88rem}#preview summary{font-size:.92rem}}
+
+</style>
+
+
+<!--
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<style>#preview #movie{width:100%;height:auto}#film>#movie,#film>#backupCanvas{display:block;width:100%;height:100%;object-fit:contain;max-height:100%}#film{overflow:hidden}#retryVideo{padding:3px 7px;color:#175acf;background:#eef5ff}#audioState.warning{font-size:.8rem}#audioButtons button{white-space:nowrap}#preview .note8{margin-top:12px}@media(max-width:365px){#audioButtons button{font-size:.81rem}}</style>
+<meta name="referrer" content="no-referrer"><style>#atlas{display:none}
+body.explore{margin:0;background:#f6f8fb;overflow:auto}
+.explore>header,.explore>main,.explore>footer,.explore>.notice{display:none!important}
+.explore #atlas{color:#183452;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:575px;max-width:2090px;margin:auto;background:white}
+.atlasHead,.atlasBrand,.routeTitle,.routeLine,.routeTools{display:flex;align-items:center}
+.atlasHead{padding:0 26px;height:70px;border-bottom:1px solid #d6e0ee;justify-content:space-between;flex-shrink:0}
+.atlasBrand{gap:12px}.atlasBrand strong{font-size:21px;font-weight:690;letter-spacing:.025em}
+.atlasBrand span{font-size:17px;border-left:1px solid #d3dce6;padding-left:15px;color:#4b6179;margin-left:4px}
+#routeHome,#routeLab,#classFilm{border:1px solid #ccdcf4;border-radius:9px;font-weight:620;min-height:37px;background:#f6faff;color:#1959b8;padding:6px 12px;gap:6px;font-size:14px}
+#classFilm span{color:#557499;font-weight:500}
+#routeHome:hover,#routeLab:hover,#classFilm:hover{background:#e9f0ff}
+.atlasMain{display:flex;min-height:0;flex:1}
+.routeSide{flex:0 0 clamp(222px,19.5vw,290px);display:flex;flex-direction:column;min-height:0;border-right:1px solid #d7e0eb}
+.routeTitle{justify-content:space-between;font-weight:680;padding:19px 21px 14px;font-size:17px}
+.routeTitle small,#routeNote{font-weight:500;font-size:13px;color:#5b738a}
+#routeNote{padding:17px 20px;border-top:1px solid #e6edf5}
+#routeMenu{display:flex;position:relative;flex-direction:column;gap:3px;flex:1;overflow:auto;min-height:0;padding:1px 11px 16px}
+#routeMenu button{flex:1 0 39px;max-height:62px;min-height:39px;justify-content:flex-start;text-align:left;border-radius:10px;color:#223e5a;background:transparent;font-size:15px;gap:12px;padding:5px 11px;font-weight:570;white-space:nowrap}
+#routeMenu button b,.routeLine b{font-weight:650;font-size:13px;letter-spacing:.045em;font-variant-numeric:tabular-nums;color:#75899f}
+#routeMenu button small{font-size:12px;color:#62778f;margin-left:auto;font-variant-numeric:tabular-nums}
+#routeMenu button:hover{background:#f2f6fd}
+#routeMenu button[aria-current=true]{background:#e5efff;color:#124bb7}
+#routeMenu button[aria-current=true] :is(b,small){color:#2267d5}
+.routeScreen{display:flex;flex-direction:column;min-width:0;flex:1}
+#stageHome{flex:1;min-height:0;display:flex}
+#atlas #stage{min-height:0;flex:1;height:auto;width:100%;overflow:hidden;background:linear-gradient(160deg,#f6faff 0%,#e8f1fb 60%,#d7e6f3 100%)}
+#atlas #stage:before{opacity:.48}
+#atlas .pin{font-weight:620;min-height:32px;font-size:14px;border-radius:9px;padding:4px 11px;color:#15406a;box-shadow:0 3px 10px #0c366a1c}
+#atlas .pin:hover{color:#0954cb;background:#e3efff}
+#atlas .pin i{display:none}
+#atlas .leader{background:#296dd698}
+.explain{padding:15px clamp(18px,2.5vw,46px) max(16px,env(safe-area-inset-bottom));border-top:1px solid #d3dfec}
+.routeLine{gap:13px;min-height:37px}
+.routeLine b{background:#eaf2ff;border-radius:7px;color:#175bbe;padding:5px 9px}
+.routeLine strong{font-size:18px}
+#routeLab{margin-left:auto}
+#routeCaption{font-size:clamp(15px,1.24vw,20px);line-height:1.65;color:#304a66;margin:7px 0 12px;min-height:1.65em}
+.routeTools{gap:10px}
+.routeTools button{padding:6px;min-height:40px;width:40px;color:#244466;border-radius:9px;background:#f0f5fa}
+.routeTools button:hover{background:#e4ecf8}
+.routeTools button:disabled{opacity:.42}
+#routePlay{font-size:15px;gap:7px;padding:8px 12px;background:#155fdb;color:white;width:128px;flex-shrink:0}
+#routePlay:hover{background:#0249b3}
+#routeRange{flex:1;min-width:60px;height:6px;appearance:none;cursor:pointer;border-radius:16px;margin:0 6px;background:linear-gradient(to right,#216bdf var(--fill),#dee7f1 var(--fill));touch-action:none}
+#routeRange::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:#1767da;border:2px solid white;box-shadow:0 0 0 1px #86aae5;border-radius:50%}
+#routeTime{font-size:14px;color:#455c77;white-space:nowrap;font-variant-numeric:tabular-nums}
+#atlas .viewbar{top:14px;left:16px;right:16px}
+@media(max-width:900px){
+ .atlasMain{flex-direction:column}
+ .atlasHead{height:56px;padding:0 14px}
+ .atlasBrand{gap:8px}.atlasBrand svg{width:28px}.atlasBrand strong{font-size:18px}.atlasBrand span{font-size:15px;padding-left:9px}
+ .routeSide{flex:none;border-right:0;border-bottom:1px solid #dbe5f2}
+ .routeTitle,#routeNote,#routeMenu button small,#classFilm span{display:none}
+ #routeMenu{flex-direction:row;padding:6px 10px;scrollbar-width:none}
+ #routeMenu button{font-size:14px;flex:none;gap:6px;min-height:35px;padding:4px 10px}
+ #routeMenu button b{font-size:11px}
+ .explain{padding:10px 14px max(14px,env(safe-area-inset-bottom))}
+ #routeCaption{min-height:3.3em;margin:5px 0 10px}
+ .routeLine{gap:7px}.routeLine strong{font-size:15px}.routeLine b{font-size:11px;padding:4px 5px}
+ #routeLab,#routeHome,#classFilm{font-size:13px;padding:6px 9px;min-height:33px}
+ #atlas .pin{font-size:12px;padding:3px 7px;min-height:27px}
+ #atlas .viewbar{top:8px;left:8px;right:8px}
+ .routeTools{gap:6px}
+}
+@media(max-width:580px){
+ .routeTools{display:grid;grid-template-columns:36px auto 36px 1fr auto;gap:6px}
+ #routeRange{grid-column:1/5;grid-row:1;width:calc(100% - 16px)}
+ #routeTime{grid-column:5;grid-row:1;font-size:12px}
+ .routeTools button{grid-row:2;width:36px;min-height:35px}
+ #routePlay{width:112px}
+ #expVoice{grid-column:5;justify-self:end}
+ #routeLab i,.routeLine b,#offlineFlag{display:none}
+ #atlas #tools button{width:30px;min-height:31px}
+ #atlas #tools{right:5px}
+ #routeCaption{font-size:14px;min-height:4.6em;margin-bottom:4px}
+ .explain{padding-top:7px}
+ #routeHome{white-space:nowrap}
+ #atlas #stage:after{content:'教学示意 · 以现场为准';position:absolute;bottom:8px;left:10px;font-size:11px;color:#587086;pointer-events:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .explore #atlas{min-height:348px}.atlasHead{height:39px}
+ .atlasMain{flex-direction:row}.routeSide{flex:0 0 158px}
+ #routeMenu{flex-direction:column;overflow:auto;padding:6px}
+ #routeMenu button{font-size:13px;padding:5px;gap:7px}
+ .explain{padding:4px 10px}.routeLine{min-height:23px}
+ #routeCaption{min-height:0;font-size:12px;margin:0}
+ #routeLab{min-height:22px;padding:3px}
+ .routeTools button{min-height:27px;width:28px}
+ #routePlay{font-size:12px;width:93px;padding:4px}
+ #routeTime{font-size:11px}
+ #atlas #tools button{min-height:29px}
+ #atlas .viewbar{top:6px}
+}
+
+.routeSelect{display:none}
+@media(max-width:710px){
+ .atlasBrand span{display:none}
+ .routeSelect{display:block;color:#175bbb;position:relative;font-size:14px;font-weight:580;padding:8px 3px;white-space:nowrap}
+ #routeSelect{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}
+ #atlas #tools{display:flex;top:auto;bottom:12px;right:13px;transform:none;gap:2px}
+ #atlas #tools button{min-height:35px;width:35px;margin:0}
+ #atlas #tools button:after{display:none}
+ #atlas #stage:after{bottom:22px}
+}
+@media(max-width:350px){.atlasHead{padding:0 6px}.atlasBrand svg{width:21px}.atlasBrand strong{font-size:16px}#classFilm i{display:none}.routeLine strong{font-size:14px}}
+@media(max-height:540px) and (orientation:landscape){#atlas #stage:after{display:none}#atlas #tools{display:grid;right:4px;bottom:3px}#atlas #tools button{width:26px;min-height:25px}}
+</style></head>
+<body>
+<section id="atlas" aria-label="药房设备三维导览">
+ <div class="atlasHead">
+   <div class="atlasBrand"><svg width="36" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#3276e8" d="M19 1 36 10 19 19 2 10Z"/><path fill="#164aa9" d="M2 13 17 22 17 37 2 28Z"/><path fill="#19a294" d="M21 22 36 13 36 28 21 37Z"/></svg>
+    <strong>门诊药房</strong><span>设备导览</span><label class="routeSelect">11 个场景 ﹀<select id="routeSelect" aria-label="全部导览场景"></select></label>
+   </div>
+   <button id="classFilm">原版课程<span> · 7 章</span></button>
+ </div>
+ <div class="atlasMain">
+   <div class="routeSide"><div class="routeTitle">设备与工位 <small>11 段</small></div><nav id="routeMenu" aria-label="选择导览镜头"></nav><div id="routeNote">教学示意 · 以现场为准</div></div>
+   <div class="routeScreen">
+    <div id="stageHome"></div>
+    <div class="explain">
+      <div class="routeLine"><b id="routeIndex"></b><strong id="routeTag"></strong><button id="routeLab"></button></div>
+      <div id="routeCaption" aria-live="polite"></div>
+      <div class="routeTools">
+        <button id="routePrev" aria-label="上一段"></button><button id="routePlay"></button><button id="routeNext" aria-label="下一段"></button>
+        <input type="range" min="0" max="188" step="0.01" value="0" id="routeRange" aria-label="导览进度">
+        <span id="routeTime"></span><button id="expVoice" title="导览声音"></button>
+      </div>
+    </div>
+   </div>
+ </div>
+ <audio id="routeVoice" preload="none" src="./media/tour.mp3"></audio>
+</section>
+
+<header><div class="wrap head">
+<div class="identity">
+<svg width="40" height="42" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M20 1 38 11 20 21 2 11Z" fill="#347cff"/><path d="M2 14 18.5 23v18L2 31Z" fill="#1749c9"/><path d="M38 14 21.5 23v18L38 31Z" fill="#549bff"/><path d="m14 8 12 6m0-6-12 6" stroke="white" stroke-width="3.4"/></svg>
+<h1>库发一体机</h1><span>药房设备交互课堂</span></div>
+<button id="routeHome">设备导览</button><button id="help" class="light" aria-label="操作帮助"><i data-i="help"></i><span>操作帮助</span></button>
+<span id="offlineFlag">互动课堂 V09</span>
+</div></header>
+<section id="preview"><div class="mark8">IW2　/　视频预览</div><h2>库发一体机教学视频</h2><video id="movie" width="1280" height="720" controls playsinline webkit-playsinline x5-playsinline preload="none" aria-label="库发一体机教学视频，含中文讲解和字幕" poster="./images/867be842eaf981ed.webp" src="./media/course.mp4"></video><p class="note8">点画面播放视频。屏幕实训和 3D 演示加载后会自动显示。若一直停留在预览页，请用系统浏览器打开。</p><details><summary>备用旁白</summary><p>先暂停视频，再点下方的播放键听讲解。</p><audio id="narration" preload="none" controls playsinline webkit-playsinline x-webkit-airplay="allow" src="./media/voice.mp3"></audio></details><input class="pick8" type="radio" name="read8" id="pages8" checked><label for="pages8" class="tab8">图文讲解 · 7 章</label><input class="pick8" type="radio" name="read8" id="quiz8"><label for="quiz8" class="tab8">识图练习 · 30 题</label><div class="pages8"><details><summary><time>00:00</time><span>01</span>设备简介</summary><figure><h3><time>00:00</time>认识库发一体机</h3><img src="./images/867be842eaf981ed.webp" id="pic8-0" loading="lazy" decoding="async" width="1280" height="720" alt="认识库发一体机"><figcaption><p>面向设备，先看中间的扫码核对区。左右各有三个分区，窗口下方是黑色操作台。</p></figcaption></figure><figure><h3><time>00:10</time>对照分区和窗口</h3><img src="./images/aad204d8058059df.webp" id="pic8-1" loading="lazy" decoding="async" width="1280" height="720" alt="对照分区和窗口"><figcaption><p>看右边的三组窗口，先找上方的分区字母。再看窗口编号。每组从左到右，依次是一号、二号、三号。</p></figcaption></figure><figure><h3><time>00:23</time>观察库内通道</h3><img src="./images/91450a043c59cbc6.webp" id="pic8-2" loading="lazy" decoding="async" width="1280" height="720" alt="观察库内通道"><figcaption><p>透过观察窗，可以看到两侧货架上的蓝色料箱。中间是轨道和升降机构，负责搬运料箱。</p></figcaption></figure><figure><h3><time>00:34</time>读懂拓扑总览</h3><img src="./images/303a567b51a80b98.webp" id="pic8-3" loading="lazy" decoding="async" width="1280" height="720" alt="读懂拓扑总览"><figcaption><p>在拓扑总览里，出入口统计覆盖整台设备。这里显示十八个出入口。交接时，还要看本机负责的范围。</p></figcaption></figure><figure><h3><time>00:47</time>检查设备连接</h3><img src="./images/f3ebab0a9ddc91f0.webp" id="pic8-4" loading="lazy" decoding="async" width="1280" height="720" alt="检查设备连接"><figcaption><p>打开设备页面，查看连接总览，确认设备在线情况。还要检查现场和报警。安全门、急停或互锁异常时，不得启动。</p></figcaption></figure></details><details><summary><time>01:01</time><span>02</span>信息录入</summary><figure><h3><time>01:01</time>查找或新增药品</h3><img src="./images/e59c0b24b3bcc06e.webp" id="pic8-5" loading="lazy" decoding="async" width="1280" height="720" alt="查找或新增药品"><figcaption><p>在主数据中选择药品维护，先检索现有资料。需要新增时，点右上角的新增药品，核对资料后保存，确认已启用。</p></figcaption></figure><figure><h3><time>01:16</time>建立药箱档案</h3><img src="./images/c9af533040490790.webp" id="pic8-6" loading="lazy" decoding="async" width="1280" height="720" alt="建立药箱档案"><figcaption><p>切换到药箱维护，找到新增药箱的入口。录入箱码、二维码和箱型。确认编码没有重复，再保存。</p></figcaption></figure><figure><h3><time>01:28</time>登记箱内药品</h3><img src="./images/33a77413a4d12c2b.webp" id="pic8-7" loading="lazy" decoding="async" width="1280" height="720" alt="登记箱内药品"><figcaption><p>在箱体药品登记中，先扫箱码，再扫药品条码或追溯码。核对批号、效期和数量，登记后检查结果。</p></figcaption></figure></details><details><summary><time>01:41</time><span>03</span>上药入库</summary><figure><h3><time>01:41</time>选择交接工位</h3><img src="./images/c9d40bf4f89cfb1f.webp" id="pic8-8" loading="lazy" decoding="async" width="1280" height="720" alt="选择交接工位"><figcaption><p>在箱体交接页面，先看本机负责的区域。本例有七个工位。按实际任务选择工位，确认工位空闲、指示灯和安全状态正常。</p></figcaption></figure><figure><h3><time>01:56</time>扫码并核对交接</h3><img src="./images/3d9b1903c8f1d007.webp" id="pic8-9" loading="lazy" decoding="async" width="1280" height="720" alt="扫码并核对交接"><figcaption><p>把箱体放在指定位置，用本机扫码枪读取箱码。核对工位、箱码、药品和任务。内容一致，才按提示确认交接。</p></figcaption></figure><figure><h3><time>02:10</time>确认入库位置</h3><img src="./images/4e1674383fcdb225.webp" id="pic8-10" loading="lazy" decoding="async" width="1280" height="720" alt="确认入库位置"><figcaption><p>核对目标仓和库位，再确认箱体、药品、数量和位置。按流程提交入库确认。搬运结束后，核验实际位置。</p></figcaption></figure><figure><h3><time>02:23</time>核对库存记录</h3><img src="./images/229f428ad620f21d.webp" id="pic8-11" loading="lazy" decoding="async" width="1280" height="720" alt="核对库存记录"><figcaption><p>在库存查询中输入箱码。选中记录，查看右侧的明细。再核对库存流水，检查数量、位置和处理结果。</p></figcaption></figure><figure><h3><time>02:36</time>识别空查询结果</h3><img src="./images/d7f6ed25a775aaf2.webp" id="pic8-12" loading="lazy" decoding="async" width="1280" height="720" alt="识别空查询结果"><figcaption><p>如果列表显示暂无符合条件的数据，先检查检索条件。结果为空，只表示本次没有匹配记录。上方的异常库存要单独查看。</p></figcaption></figure></details><details><summary><time>02:50</time><span>04</span>加药供箱</summary><figure><h3><time>02:50</time>筛选可用箱体</h3><img src="./images/0fbbabc2f702549b.webp" id="pic8-13" loading="lazy" decoding="async" width="1280" height="720" alt="筛选可用箱体"><figcaption><p>补药前，先核对批号、效期、库存状态和当前位置。进入补药供箱与回收，筛选可用箱体。锁定的箱体不能参与正常补药。</p></figcaption></figure><figure><h3><time>03:05</time>核对单箱任务</h3><img src="./images/9553cdb6ff8c9d04.webp" id="pic8-14" loading="lazy" decoding="async" width="1280" height="720" alt="核对单箱任务"><figcaption><p>区分取箱仓、接口仓和回收仓。拓扑页面可以帮助理解仓库关系。回到补药供箱页面，核对目标接口及关键配置，再创建单箱补药任务。</p></figcaption></figure><figure><h3><time>03:22</time>跟随取箱与传输</h3><img src="./images/ff286f6126e0766f.webp" id="pic8-15" loading="lazy" decoding="async" width="1280" height="720" alt="跟随取箱与传输"><figcaption><p>观察取箱和去程传输。料箱到达接口后，会进入抬升交接阶段。在执行监控中核对任务阶段、箱码和实际位置，留意报警。</p></figcaption></figure><figure><h3><time>03:37</time>辨认交接条件</h3><img src="./images/94b5e6305a10755c.webp" id="pic8-16" loading="lazy" decoding="async" width="1280" height="720" alt="辨认交接条件"><figcaption><p>绿色的允许交接，显示的是当前交接端的状态。补药机接口和抬升结构都允许交接时，按提示确认，再等待补药机反馈。</p></figcaption></figure></details><details><summary><time>03:52</time><span>05</span>回箱与核验</summary><figure><h3><time>03:52</time>核对回箱读码</h3><img src="./images/efa58536359da49e.webp" id="pic8-17" loading="lazy" decoding="async" width="1280" height="720" alt="核对回箱读码"><figcaption><p>料箱返回后，等待二级库读码。把实读箱码和任务箱码进行比对。如果不一致，立即停止交接或搬运确认，记录并联系数据管理人员。</p></figcaption></figure><figure><h3><time>04:08</time>等待稳定称重</h3><img src="./images/69cf375ce7ab81b9.webp" id="pic8-18" loading="lazy" decoding="async" width="1280" height="720" alt="等待稳定称重"><figcaption><p>等称重结果稳定，再核对读数。读码失败或称重异常的箱体，只能进入锁定待处理位置，不得自动结算库存。</p></figcaption></figure><figure><h3><time>04:22</time>确认回收入库</h3><img src="./images/110c2b1b51d8296a.webp" id="pic8-19" loading="lazy" decoding="async" width="1280" height="720" alt="确认回收入库"><figcaption><p>读码和称重都正常后，选择回收仓和目标库位，确认回收入库。再核对库存快照、库存流水和任务阶段。</p></figcaption></figure><figure><h3><time>04:36</time>追查任务异常</h3><img src="./images/d1690c734d653224.webp" id="pic8-20" loading="lazy" decoding="async" width="1280" height="720" alt="追查任务异常"><figcaption><p>库存页面可以查看异常库位。要追查任务，请进入监控模块。用任务号或箱码查询。在阶段时间线上，核对设备事件、流水和异常记录。</p></figcaption></figure></details><details><summary><time>04:53</time><span>06</span>螺旋滑道</summary><figure><h3><time>04:53</time>找到滑道入口</h3><img src="./images/fe8c51502a918ea5.webp" id="pic8-21" loading="lazy" decoding="async" width="1280" height="720" alt="找到滑道入口"><figcaption><p>现在看配药端。上方出口连接一条白色的螺旋滑道。这里展示小包装的下行路径，和整箱供药分开观察。</p></figcaption></figure><figure><h3><time>05:06</time>观察螺旋下行</h3><img src="./images/c8b10942a6ac8bf5.webp" id="pic8-22" loading="lazy" decoding="async" width="1280" height="720" alt="观察螺旋下行"><figcaption><p>跟着橙色标记，沿白色弯道向下看。注意药盒绕着立柱下行的方向。动画速度仅作示意。</p></figcaption></figure><figure><h3><time>05:17</time>定位接药篮</h3><img src="./images/05971cc62661294a.webp" id="pic8-23" loading="lazy" decoding="async" width="1280" height="720" alt="定位接药篮"><figcaption><p>顺着立柱向下，找到滑道末端。下方是白色的接药篮。它和交接窗口的蓝色料箱，用途不同。</p></figcaption></figure></details><details><summary><time>05:29</time><span>07</span>发药机与配药台</summary><figure><h3><time>05:29</time>辨认发药机上药页</h3><img src="./images/269e757d8e2d3cbb.webp" id="pic8-24" loading="lazy" decoding="async" width="1280" height="720" alt="辨认发药机上药页"><figcaption><p>现在看发药机。上药页的上方，是药品追溯码输入区。下方的系统消息显示识别失败。先核对码的类型，不要把失败当成上架成功。</p></figcaption></figure><figure><h3><time>05:46</time>查看发药机储位</h3><img src="./images/a71a1f23a682fc7a.webp" id="pic8-25" loading="lazy" decoding="async" width="1280" height="720" alt="查看发药机储位"><figcaption><p>在发药机的库存菜单中，选择储位，先看单元和层号。左边是储位药品数据，右边是明细。这里和二级库的整箱库存要分开看。</p></figcaption></figure><figure><h3><time>06:01</time>读懂发药进度</h3><img src="./images/9c19658f8009c6ca.webp" id="pic8-26" loading="lazy" decoding="async" width="1280" height="720" alt="读懂发药进度"><figcaption><p>发药进度页面分成三栏，左边是排队处方，中间显示当前处方明细。右边是发药任务。照片中队列为空，没有展示实际发药的过程。</p></figcaption></figure><figure><h3><time>06:17</time>认识配药台</h3><img src="./images/ab07014d8c96e31d.webp" id="pic8-27" loading="lazy" decoding="async" width="1280" height="720" alt="认识配药台"><figcaption><p>配药台上方是窗口列表。下面按混发、直发和已调配处方分类。右边是处方明细。回顾一下，先认清所在终端，再查找对应的功能。</p></figcaption></figure></details></div><div class="quiz8"><details open><summary><time>3 题</time><span>01</span>基础资料</summary><img src="./images/33fbf3bf1384c057.png" id="panel8-master" loading="lazy" decoding="async" width="1280" height="720" alt="基础资料"><fieldset><legend>1．新增药品前，在哪里查找已有档案？</legend><label class="option8"><input name="quiz8-1" type="radio"><b>新增药品</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-1" type="radio"><b>检索</b><span>答对了。可按编码、名称、规格、厂家或拼音码检索。查重后再根据需要新增。</span></label><label class="option8"><input name="quiz8-1" type="radio"><b>药品总数</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．要维护实体箱的档案，应选哪个页签？</legend><label class="option8 ok8"><input name="quiz8-2" type="radio"><b>药箱维护</b><span>答对了。药箱维护用于管理箱码、二维码和箱型。照片只拍到了入口。</span></label><label class="option8"><input name="quiz8-2" type="radio"><b>药品维护</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-2" type="radio"><b>箱体药品登记</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．已有药箱档案，在哪里关联箱内药品？</legend><label class="option8"><input name="quiz8-3" type="radio"><b>药箱维护</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-3" type="radio"><b>新增药品</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-3" type="radio"><b>箱体药品登记</b><span>答对了。在箱体药品登记中先核对箱码，再关联药品。登记后的界面未拍到。</span></label></fieldset></details><details><summary><time>3 题</time><span>02</span>仓库拓扑</summary><img src="./images/69277a14c0010a55.png" id="panel8-topo" loading="lazy" decoding="async" width="1280" height="720" alt="仓库拓扑"><fieldset><legend>1．在哪张统计卡上能读到全库 18 个交接窗口？</legend><label class="option8"><input name="quiz8-4" type="radio"><b>货位</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-4" type="radio"><b>传输线</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-4" type="radio"><b>出入口</b><span>答对了。全库共有 18 个出入口。当前出入库端只负责其中一部分。</span></label></fieldset><fieldset><legend>2．右侧哪个区域能看出两台出入库端各自的分区？</legend><label class="option8"><input name="quiz8-5" type="radio"><b>库位分布</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-5" type="radio"><b>运行节点列表</b><span>答对了。右侧列表分别标出 A、B、C 和 D、E、F。</span></label><label class="option8"><input name="quiz8-5" type="radio"><b>运行节点</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．节点在线时，还要看哪项统计才能发现校验问题？</legend><label class="option8 ok8"><input name="quiz8-6" type="radio"><b>配置问题</b><span>答对了。图中列出 7 个配置问题，拓扑总览也标出校验失败。照片未展示具体原因。</span></label><label class="option8"><input name="quiz8-6" type="radio"><b>运行节点</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-6" type="radio"><b>仓库</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>03</span>设备连接</summary><img src="./images/a39c898596e109c1.png" id="panel8-device" loading="lazy" decoding="async" width="1280" height="720" alt="设备连接"><fieldset><legend>1．先找显示 3 / 3 的连接统计。</legend><label class="option8 ok8"><input name="quiz8-7" type="radio"><b>PLC 连接</b><span>答对了。这张卡汇总了画面中 PLC 的连接数。只反映拍照时的状态。</span></label><label class="option8"><input name="quiz8-7" type="radio"><b>协议版本</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-7" type="radio"><b>最近连接事件</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．在哪里看各项连接的概况？</legend><label class="option8"><input name="quiz8-8" type="radio"><b>点位诊断</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-8" type="radio"><b>命令与事件</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-8" type="radio"><b>连接总览</b><span>答对了。连接总览集中显示各设备的连接信息。设备在线仍需核对报警和现场条件。</span></label></fieldset><fieldset><legend>3．在左下方找出“库 PLC”这一项。</legend><label class="option8"><input name="quiz8-9" type="radio"><b>PLC 连接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-9" type="radio"><b>库 PLC</b><span>答对了。这张卡列出单项状态。实训只涉及读屏，不执行测试或搬运命令。</span></label><label class="option8"><input name="quiz8-9" type="radio"><b>工程维护搬运</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>04</span>出入库端</summary><img src="./images/90d69d91b7ad46a5.png" id="panel8-entry" loading="lazy" decoding="async" width="1280" height="720" alt="出入库端"><fieldset><legend>1．先找标有 A / B / C 的本机负责范围。</legend><label class="option8"><input name="quiz8-10" type="radio"><b>主控已连接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-10" type="radio"><b>负责区域</b><span>答对了。这台工控机画面显示 7 个工位。应按本机显示和现场分区核对。</span></label><label class="option8"><input name="quiz8-10" type="radio"><b>允许交接</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．示例任务指向 B 区 01，请点出对应的工位。</legend><label class="option8 ok8"><input name="quiz8-11" type="radio"><b>B 区 01</b><span>答对了。B 区在这张图的中间，01 在左侧。拍摄时未选中工位，选中框仅供练习。</span></label><label class="option8"><input name="quiz8-11" type="radio"><b>B 区 02</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-11" type="radio"><b>A 区 01</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．应在交接确认区的哪里读取箱体二维码？</legend><label class="option8"><input name="quiz8-12" type="radio"><b>箱码</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-12" type="radio"><b>提交交接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-12" type="radio"><b>箱体二维码</b><span>答对了。看右侧扫码输入区。扫码后还要核对工位、箱码、药品及任务。图中未展示成功提交。</span></label></fieldset></details><details><summary><time>3 题</time><span>05</span>库存查询</summary><img src="./images/d04294147ab079a3.png" id="panel8-stock" loading="lazy" decoding="async" width="1280" height="720" alt="库存查询"><fieldset><legend>1．用箱码查找记录，先点哪个输入区域？</legend><label class="option8"><input name="quiz8-13" type="radio"><b>检索</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-13" type="radio"><b>重置</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-13" type="radio"><b>箱码查询框</b><span>答对了。这里支持按箱码、药品、追溯码、拼音码或位置查找。</span></label></fieldset><fieldset><legend>2．选中 BOX-01 后，在哪里查看数量和当前位置？</legend><label class="option8"><input name="quiz8-14" type="radio"><b>有效库存箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-14" type="radio"><b>库存明细</b><span>答对了。示例明细为 8 盒，位于示例库位 01。批号和效期用横线表示，不能当作已核实。</span></label><label class="option8"><input name="quiz8-14" type="radio"><b>可用库位</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．要追查这箱药的位置变化，应该打开哪一页？</legend><label class="option8 ok8"><input name="quiz8-15" type="radio"><b>库存流水</b><span>答对了。库存流水用于复核变动。当前照片拍到了入口，未展示具体流水记录。</span></label><label class="option8"><input name="quiz8-15" type="radio"><b>库位视图</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-15" type="radio"><b>异常库位</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>06</span>异常与空结果</summary><img src="./images/d5b4c2ca84d48d72.png" id="panel8-empty" loading="lazy" decoding="async" width="1280" height="720" alt="异常与空结果"><fieldset><legend>1．在哪里能看到本次检索没有匹配记录？</legend><label class="option8 ok8"><input name="quiz8-16" type="radio"><b>空列表</b><span>答对了。表格显示“暂无符合条件的数据”。可以先核对筛选条件。</span></label><label class="option8"><input name="quiz8-16" type="radio"><b>有效库存箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-16" type="radio"><b>箱码查询框</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．结果为空时，哪张卡片仍显示 3 项异常？</legend><label class="option8"><input name="quiz8-17" type="radio"><b>运输中箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-17" type="radio"><b>可用库位</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-17" type="radio"><b>异常库存</b><span>答对了。异常库存为 3，锁定库位为 7。两项统计的对象不同。</span></label></fieldset><fieldset><legend>3．想进一步查看异常位置，应选哪个页签？</legend><label class="option8"><input name="quiz8-18" type="radio"><b>库存流水</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-18" type="radio"><b>异常库位</b><span>答对了。照片能确认异常库位入口。具体原因需要查对应的任务和记录。</span></label><label class="option8"><input name="quiz8-18" type="radio"><b>库存查询</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>07</span>发药机上药</summary><img src="./images/5e40503281d1aaa8.png" id="panel8-load" loading="lazy" decoding="async" width="1280" height="720" alt="发药机上药"><fieldset><legend>1．发药机上药页，扫描结果显示在哪个输入区？</legend><label class="option8"><input name="quiz8-19" type="radio"><b>药品信息</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-19" type="radio"><b>追溯码输入区</b><span>答对了。顶部是药品追溯码扫描或输入区，下面另有药品信息区。</span></label><label class="option8"><input name="quiz8-19" type="radio"><b>小包装</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．要判断照片中的扫描是否成功，请点系统消息。</legend><label class="option8 ok8"><input name="quiz8-20" type="radio"><b>识别失败</b><span>答对了。消息提示识别失败，当前画面仅支持 20 位追溯码扫描。不能据此认定上架成功。</span></label><label class="option8"><input name="quiz8-20" type="radio"><b>立即上架</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-20" type="radio"><b>追溯码输入区</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．批号、效期和规格位于哪一块？</legend><label class="option8"><input name="quiz8-21" type="radio"><b>重置包装</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-21" type="radio"><b>补药单</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-21" type="radio"><b>药品信息</b><span>答对了。药品信息区集中列出这些字段，照片里尚未填入有效明细。</span></label></fieldset></details><details><summary><time>3 题</time><span>08</span>储位明细</summary><img src="./images/788cc7375fba08ba.png" id="panel8-slots" loading="lazy" decoding="async" width="1280" height="720" alt="储位明细"><fieldset><legend>1．要确认所查的范围，先看哪两个选择框？</legend><label class="option8"><input name="quiz8-22" type="radio"><b>储位药品数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-22" type="radio"><b>储位明细数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-22" type="radio"><b>单元和层号</b><span>答对了。图中选择了单元 3（南区）和第 31 层。</span></label></fieldset><fieldset><legend>2．想先看每列的名称、数量和状态，应看哪张表？</legend><label class="option8"><input name="quiz8-23" type="radio"><b>储位明细数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-23" type="radio"><b>储位药品数据</b><span>答对了。左表列出储位药品数据。这一页属于发药机。</span></label><label class="option8"><input name="quiz8-23" type="radio"><b>单元和层号</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．要查看某个储位的追溯码和有效期，应看哪里？</legend><label class="option8 ok8"><input name="quiz8-24" type="radio"><b>储位明细数据</b><span>答对了。右表是储位明细。照片提示先选储位，不能从这张图判断实际效期。</span></label><label class="option8"><input name="quiz8-24" type="radio"><b>储位药品数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-24" type="radio"><b>盘点</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>09</span>发药进度</summary><img src="./images/262773697606237a.png" id="panel8-progress" loading="lazy" decoding="async" width="1280" height="720" alt="发药进度"><fieldset><legend>1．当前进度中，哪里能看到等待处理的处方？</legend><label class="option8 ok8"><input name="quiz8-25" type="radio"><b>队列处方</b><span>答对了。左栏是队列处方。图中没有待发处方。</span></label><label class="option8"><input name="quiz8-25" type="radio"><b>当前处方明细</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-25" type="radio"><b>发药任务栏</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．在三栏中，哪一栏展示当前处方明细？</legend><label class="option8"><input name="quiz8-26" type="radio"><b>队列处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-26" type="radio"><b>发药任务栏</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-26" type="radio"><b>当前处方明细</b><span>答对了。中间一栏用于查看选中项。照片里尚未选中。</span></label></fieldset><fieldset><legend>3．在哪一栏能找到出药口、数量和状态列？</legend><label class="option8"><input name="quiz8-27" type="radio"><b>队列处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-27" type="radio"><b>发药任务栏</b><span>答对了。右栏为发药任务。照片只呈现空队列，无法确认具体发药结果。</span></label><label class="option8"><input name="quiz8-27" type="radio"><b>已完成</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>10</span>配药台</summary><img src="./images/22432d1d570164a6.png" id="panel8-disp" loading="lazy" decoding="async" width="1280" height="720" alt="配药台"><fieldset><legend>1．要分辨混发和直发窗口，先看哪一区域？</legend><label class="option8"><input name="quiz8-28" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-28" type="radio"><b>窗口列表</b><span>答对了。上方列表显示窗口及其类别，照片没有展示开关后的操作结果。</span></label><label class="option8"><input name="quiz8-28" type="radio"><b>直发处方</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．左侧哪个分类用于查看已经调配的处方？</legend><label class="option8 ok8"><input name="quiz8-29" type="radio"><b>已调配处方</b><span>答对了。已调配处方单独列出。画面中没有保留患者信息。</span></label><label class="option8"><input name="quiz8-29" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-29" type="radio"><b>直发处方</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．在哪里可以找到规格、数量和发药单位？</legend><label class="option8"><input name="quiz8-30" type="radio"><b>窗口列表</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-30" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-30" type="radio"><b>处方明细</b><span>答对了。右边的处方明细按字段显示。示例数据仅供辨认界面。</span></label></fieldset></details></div><p class="note8 foot8">界面明细为教学示例，不连接设备。实际操作以本单位审核的 SOP 为准。</p></section>
+<main class="wrap">
+<section id="player" aria-label="交互动画播放器">
+<div id="study"><div class="modes" role="group" aria-label="切换教学画面">
+<button id="footage" aria-pressed="true"><i data-i="play"></i>视频讲解</button>
+<button id="lab" aria-haspopup="dialog"><i data-i="target"></i>屏幕实训</button><button id="model" aria-pressed="false"><i data-i="box"></i>3D 演示</button>
+</div><small id="switchHint">随时切换，保留进度</small></div>
+<div id="theater" hidden>
+<div id="film"><canvas id="backupCanvas" width="1280" height="720" hidden></canvas></div>
+<div id="filmHot"></div><button id="tapPlay" aria-label="播放视频讲解"><span><i data-i="play"></i>播放视频</span></button>
+</div>
+<div id="stage">
+<div class="viewbar">
+<div class="modes" role="group" aria-label="观察模式">
+<button id="outer" aria-pressed="true"><i data-i="box"></i>外观</button>
+<button id="inside" aria-pressed="false"><i data-i="layers"></i>剖视</button>
+<button id="above" aria-pressed="false"><i data-i="top"></i>俯视</button>
+</div>
+<button id="focus" title="跟随当前讲解镜头" aria-pressed="true"><i data-i="target"></i><span>跟随讲解</span></button>
+</div>
+<div id="canvasWrap"><canvas id="scene" aria-label="可拖动旋转的库发一体机，使用方向键旋转，加减键缩放" tabindex="0"></canvas></div>
+<div id="pins"></div>
+<div id="demo" hidden><div id="demoHead"></div><div id="demoRows"></div></div>
+<div id="marker" hidden></div>
+<div id="tools">
+<button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+<button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+<button id="spin" title="自动环视" aria-label="自动环视" aria-pressed="false"><i data-i="orbit"></i></button>
+<button id="reset" title="恢复全景" aria-label="恢复全景"><i data-i="home"></i></button>
+</div>
+<div id="tip"><i data-i="hand"></i><span id="hint">拖动旋转，滚轮缩放，点选部件查看演示</span></div>
+<div id="compat" hidden>轻量模式</div>
+<div id="load">正在载入三维模型…</div>
+</div>
+<div class="console">
+<section id="audioBox" aria-label="旁白控制"><div id="audioButtons"><button id="startSound" class="primary">有声播放</button><button id="soundTest">试听开头</button><button id="changeSound">备用声音</button></div><div id="audioState" role="status"></div><button id="retryVideo" hidden>重试视频</button></section><div id="caption" aria-live="polite">
+<div><span id="counter"></span><strong id="key"></strong><button id="practice">本章自测</button><button id="detail"><i data-i="book"></i>步骤详解</button></div>
+<p id="line"></p>
+</div>
+<div class="track"><div class="rail"><span id="progress"></span></div><div id="marks"></div>
+<input type="range" id="seek" aria-label="拖动定位播放时间" value="0" min="0" step="0.1" max="120"></div>
+<div class="controls">
+<button id="play" class="primary" title="播放" aria-label="播放"><i data-i="play"></i></button>
+<button id="prev" title="上一步" aria-label="上一步"><i data-i="prev"></i></button>
+<button id="next" title="下一步" aria-label="下一步"><i data-i="next"></i></button>
+<time id="clock"></time><div class="space"></div>
+<button id="speed" title="切换速度" aria-label="切换速度">1×</button>
+<button id="voice" title="关闭旁白" aria-label="语音讲解" aria-pressed="false"><i data-i="mute"></i></button>
+<button id="expand" title="全屏查看" aria-label="全屏查看"><i data-i="expand"></i></button>
+</div>
+</div>
+</section>
+<aside>
+<div class="directory"><h2>课程目录</h2><span id="summary"></span></div>
+<div id="indexTabs"><button id="byTopic" aria-pressed="true">按章节</button><button id="byScreen" aria-pressed="false">按屏幕</button></div><div id="screenIndex" hidden></div><div id="chapters"></div>
+<div class="footer"><button id="all" class="primary"><i data-i="list"></i>从头播放全部</button></div>
+</aside>
+<p class="notice"><i data-i="info"></i>界面按实拍复原，明细为教学示例。仅供认知练习，不连接设备。实际操作以本单位审核的 SOP 为准。</p>
+</main>
+<dialog id="drill" aria-labelledby="labTitle">
+ <div class="dhead"><div><strong id="labTitle">屏幕实训</strong><span id="labCount"></span></div><button id="dismiss" autofocus>返回课程 <i data-i="close"></i></button></div>
+ <div id="pages" aria-label="选择实训画面"></div>
+ <div class="dbody">
+  <div class="practiceScene">
+   <div id="toolbar"><strong id="sceneTitle"></strong><button id="compare" aria-pressed="false">看实拍</button><button id="zoom" aria-pressed="false">放大</button></div>
+   <div id="viewport"><div id="replica"><img id="replicaImg" alt="" draggable="false"><div id="zones"></div></div><div id="evidence" hidden></div></div>
+   <div id="scope">按照片复原 · 明细为教学示例 · 不连接设备</div>
+  </div>
+  <section id="taskBox">
+   <div class="taskTop"><span id="taskNum"></span><button id="revisit">从头练</button></div>
+   <h2 id="goal"></h2>
+   <p class="direction">点画面中的位置，或选择下方名称。</p>
+   <div id="choices"></div>
+   <div role="status" id="feedback"></div>
+   <button class="primary" id="advance">显示位置</button>
+   <button id="watch"><i data-i="play"></i>看本页讲解</button>
+  </section>
+ </div>
+</dialog>
+
+<dialog id="overlay"><div class="modal">
+<button id="close" aria-label="关闭"><i data-i="close"></i></button>
+
+<section id="manual" hidden>
+<h2 id="topic"></h2><h3 id="subtopic"></h3><p id="full"></p><h3>观察要点</h3><p id="extra"></p><p id="ref"></p>
+<button id="replay" class="primary">重看这一步</button>
+</section>
+<section id="review" hidden>
+<h2 id="reviewTitle"></h2><h3 id="ask"></h3>
+<div id="answers"></div>
+<div aria-live="polite"><p id="result"></p><p id="basis"></p></div>
+<button id="returnToStep" class="primary">回看相关步骤</button>
+</section>
+<section id="guide" hidden>
+<h2>怎样查看这台设备</h2>
+<h3>按屏幕学习</h3><p>点目录的“按屏幕”可跳到指定页面的讲解。点视频中的菜单、输入框或明细区可直接进入识图练习。点“屏幕实训”可自由切换十个页面。做题时可放大或查看实拍局部，退出后回到原进度。</p><h3>先认实物，再看动作</h3><p>“视频讲解”用现场照片和动态标记介绍设备，屏显和运动路径为教学示意。点“3D 演示”可在同一进度查看机构运动、旋转和缩放。再点“视频讲解”回到视频。</p>
+<h3>点选部件</h3><p>点模型上的标签或设备部件，就能播放对应章节。点目录中的步骤可以直接跳到该段。</p>
+<h3>控制画面</h3><p>拖动旋转，双指捏合或滚轮缩放。双指平移，电脑上用右键拖动平移。点“剖视”查看料箱和升降机构。</p>
+<h3>随时介入</h3><p>拖动时间轴会暂停，点播放从这里继续。手动调整视角后，点右上角的取景按钮可恢复跟随讲解。空格键可以播放或暂停。</p>
+<h3>视频声音</h3><p>点“播放视频”开始，或点“试听开头”听第一句。没有声音时点“备用声音”，课件会改用另一种播放方式。若两种都无声，请在播放时检查媒体音量和蓝牙输出，或用手机系统浏览器打开本页。备用声音可能需要几秒钟来解码。</p><h3>手机观看</h3><p>用浏览器打开本页，横屏并点全屏按钮可放大画面。课件已内置普通话旁白与字幕。点击播放即可听到讲解。切换到三维演示时，旁白会继续播放。点扬声器图标可静音或恢复。</p>
+</section>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="./course.js"></script></body></html>
