@@ -1,533 +1,174 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f8fc">
-<title>IW2 库发一体机 · 视频交互课堂</title>
-<meta name="description" content="从信息录入到螺旋滑道出药，点选部件，逐步查看库发一体机的三维动画。">
-<meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="script" fetchpriority="high" href="./course.js?v=9.2">
-<link rel="preload" as="image" href="./images/1c2a2d1eb5ef9fa7.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b243b">
 <link rel="icon" href="data:,">
-<style>*{box-sizing:border-box}
-:root{color-scheme:light;--blue:#225ee4;--ink:#14243a;--muted:#566a84;--line:#dce5f0;--pale:#edf4ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#f4f7fb}
-body,h1,h2,h3,p{margin:0}
-body{min-width:300px;-webkit-text-size-adjust:100%}
-button,input,a{color:inherit;font:inherit}
-button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;cursor:pointer;font-weight:550;font-size:.91rem;padding:0 13px;min-height:42px;border-radius:10px;transition:background .14s,color .14s,box-shadow .14s;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #548cf9;outline-offset:2px}
-button:disabled{opacity:.36;cursor:default}
-button[aria-pressed=true],.light{color:var(--blue)}
-button.primary{background:var(--blue);color:white;box-shadow:0 3px 6px #2153bb20}
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" as="script" href="./v13/scene-6d9315196e.js">
+<title>一张处方，两台发药机 · 门诊药房三维演示 V13</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#173552;background:#e8f0f6;-webkit-font-smoothing:antialiased}
+body{margin:0}
+button,input,select{font:inherit;cursor:pointer;touch-action:manipulation}
+button,select{border:0;background:none;color:inherit;padding:0}
+button,svg{flex-shrink:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;white-space:nowrap;border-radius:9px}
+button:hover{background:#dbe9f1}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f89c42;outline-offset:2px}
 [hidden]{display:none!important}
-i{flex:none;display:inline-flex;align-items:center;justify-content:center}
-i svg{width:20px;height:20px}
-.wrap{width:min(96%,1580px);margin:auto}
-header{border-bottom:1px solid var(--line);background:white}
-.head,.identity,.viewbar,.modes,.directory,.controls,.actions,#tip,.notice,#caption>div{display:flex;align-items:center}
-.head{height:76px;gap:14px}
-.identity{gap:14px;margin-right:auto}
-h1{font-size:1.37rem;font-weight:700;letter-spacing:.035em}
-.identity span{border-left:1px solid #ced8e5;padding-left:16px;color:#49617c;font-size:1rem}
-.light{color:#435975}
-.head .primary{padding:0 18px}
-main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(308px,25%,386px);gap:16px 22px;padding:24px 0 14px}
-#player,aside{min-width:0;border-radius:20px;background:white;border:1px solid var(--line);box-shadow:0 6px 24px #254b8008;overflow:hidden}
-#player{display:flex;flex-direction:column}
-#stage{flex:1;position:relative;isolation:isolate;min-height:clamp(420px,calc(100dvh - 346px),850px);background:radial-gradient(ellipse at 52% 31%,#fcfeff 0%,#e7effa 54%,#d6e3f3 104%);user-select:none}
-#stage:before{position:absolute;inset:0;content:"";background-image:linear-gradient(90deg,#7393bf14 1px,transparent 1px),linear-gradient(#7393bf14 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#0004,transparent 40%,#000c);-webkit-mask-image:linear-gradient(#0004,transparent 40%,#000c)}
-#canvasWrap,#pins{position:absolute;inset:0}
-#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#scene:active{cursor:grabbing}
-.viewbar{position:absolute;z-index:2;left:20px;right:20px;top:18px;justify-content:space-between;pointer-events:none}
-.viewbar>*,#tools,#tip{background:#ffffffed;border:1px solid #fff;box-shadow:0 3px 12px #2038540e,0 1px 3px #34527f0d;border-radius:12px;pointer-events:auto}
-.modes{padding:4px;gap:2px}
-.modes button{min-height:36px;border-radius:8px;color:#475b75}
-.modes [aria-pressed=true]{background:#e6efff;color:#155adb}
-.modes svg,#focus svg{width:18px;height:18px}
-#focus{min-height:44px}
-#tools{position:absolute;right:20px;top:51%;transform:translateY(-50%);display:grid;padding:3px}
-#tools button{padding:0;width:40px;color:#364e6c;min-height:42px}
-#tools button[aria-pressed=true]{color:var(--blue);background:var(--pale)}
-#tools button:nth-child(2){position:relative;margin-bottom:6px}
-#tools button:nth-child(2):after{position:absolute;bottom:-4px;left:7px;right:7px;height:1px;background:var(--line);content:""}
-#tip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:.84rem;white-space:nowrap;color:#4a627d;border-radius:24px;padding:7px 14px;gap:7px;pointer-events:none;background:#ffffffc9}
-#tip svg{width:17px;height:17px}
-#load{position:absolute;inset:42% 0 auto;text-align:center;color:var(--muted);pointer-events:none}
-#compat{position:absolute;bottom:10px;left:10px;color:#415d78;font-size:.78rem}
-#pins{pointer-events:none}
-#marker{position:absolute;pointer-events:none;top:0;left:0;border:2px solid #ffb235;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 9px #81561150;background:#ff970811}
-#demo{position:absolute;bottom:18px;left:50%;width:max-content;max-width:94%;transform:translateX(-50%);background:#fff;border:1px solid #d6e3f5;border-radius:13px;box-shadow:0 6px 25px #0f315625;pointer-events:none;padding:10px 14px}
-#demoHead{font-size:.83rem;color:#324b69;font-weight:600}
-#demoRows{margin-top:6px;display:flex;gap:8px}
-#demoRows span{font-size:.88rem;padding:4px 10px;border-radius:7px;background:#f1f4f9;color:#506278}
-#demoRows .on{background:#1a5de6;color:white}
-#demoRows .past{background:#e8f5f4;color:#176e67}
-@media(max-width:520px){#demo{bottom:9px;padding:7px 9px}#demoRows{gap:4px}#demoRows span{padding:4px 6px;font-size:.8rem}}
-@media(max-height:430px){#demo{bottom:3px}#demoHead{display:none}}
-.pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:36px;color:#1d3556;font-size:.9rem;white-space:nowrap;background:white;padding:5px 12px 5px 9px;box-shadow:0 3px 12px #0d387c20;border:1px solid #bdcff1;border-radius:20px;gap:7px;will-change:transform}
-.pin i{color:var(--blue)}
-.pin svg{width:17px;height:17px}
-.leader{position:absolute;left:0;top:0;width:1.5px;transform-origin:top;background:#3075e0;box-shadow:0 0 1px white}
-.dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#2b70f1;border:2px solid white;box-shadow:0 0 0 5px #266ff833,0 0 8px #174ccc70}
-.console{padding:20px 26px 19px}
-#counter{color:var(--blue);font-weight:650;font-size:.81rem;letter-spacing:.055em;line-height:24px;background:#eaf2ff;border-radius:6px;padding:1px 9px;font-variant-numeric:tabular-nums}
-#caption>div{gap:11px}
-#key{font-size:1.13rem}
-#line{font-size:1rem;color:#425673;margin:7px 0 2px;min-height:3em}
-.track{position:relative;height:28px;margin:0 7px 4px;--pct:0%}
-.rail,#marks{position:absolute;top:calc(50% - 3px);height:6px;left:0;right:0;border-radius:6px}
-.rail{background:#dce6f4}
-#progress{display:block;width:var(--pct);background:var(--blue);height:100%;border-radius:6px}
-#marks b{position:absolute;top:0;width:3px;height:100%;background:white}
-#seek{position:absolute;width:calc(100% + 16px);margin:0;inset:0 auto 0 -8px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none}
-#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;background:#2465ef;border-radius:50%;box-shadow:0 1px 6px #13439945;border:2px solid white}
-#seek::-moz-range-thumb{width:13px;height:13px;border:2px solid white;background:var(--blue);border-radius:50%}
-.controls{gap:5px}
-.controls button{padding:0;min-width:42px}
-.controls button i svg{width:22px;height:22px}
-#play{border-radius:50%;min-height:46px;width:46px;margin-right:6px}
-#clock{margin-left:8px;font-variant-numeric:tabular-nums;font-size:.92rem;color:#4d617c}
-#clock b{color:var(--ink)}
-.space{flex:1}
-#speed{font-size:1rem;padding:0 7px}
-aside{display:flex;flex-direction:column;padding:0 16px}
-.directory{justify-content:space-between;padding:21px 6px 18px;border-bottom:1px solid var(--line)}
-h2{font-size:1.23rem;font-weight:650}
-#summary,.duration,.step time{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
-#chapters{padding:12px 0;flex:1}
-.chapter{margin:3px 0;border:1px solid transparent;border-radius:14px;overflow:hidden}
-.chapter.active{border-color:#cde0ff;background:#f1f6ff}
-.module{padding:12px;width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:1rem;min-height:68px}
-.module>i{width:39px;height:39px;color:#455e7d;background:#f0f4fa;border-radius:11px}
-.module>i svg{width:22px;height:22px}
-.active .module{color:var(--blue)}
-.active .module>i{color:white;background:var(--blue)}
-.duration{margin-left:auto;font-weight:450}
-.steps{padding:0 9px 10px}
-.step{width:100%;text-align:left;justify-content:flex-start;color:#45607c;position:relative;font-size:.92rem;font-weight:450;padding:0 11px 0 15px;gap:12px;min-height:39px}
-.step:before{content:"";height:7px;width:7px;border:2px solid #b1c6e5;border-radius:50%;box-sizing:border-box}
-.step time{margin-left:auto}
-.step[aria-current=true]{background:white;color:#1659d8;box-shadow:0 2px 8px #1c3b780b;font-weight:600}
-.step[aria-current=true]:before{background:#296cf4;border-color:#296cf4;box-shadow:0 0 0 4px #dbe8ff}
-.step[aria-current=true] time{color:inherit}
-.footer{padding:15px 4px 19px;border-top:1px solid var(--line)}
-.footer button{width:100%;min-height:48px;font-size:1rem}
-.notice{grid-column:1/-1;gap:7px;font-size:.84rem;color:#596d86;padding:0 4px;align-items:flex-start}
-.notice svg{width:17px}
-dialog{border:0;color:inherit;max-width:min(440px,92vw);padding:0;border-radius:20px;box-shadow:0 18px 100px #082a5950}
-dialog::backdrop{background:#0d203d73;backdrop-filter:blur(4px)}
-.modal{padding:26px;position:relative}
-#close{position:absolute;right:11px;top:14px}
-#guide h3,#manual h3{font-size:1rem;margin:19px 0 3px}
-#detail{margin-left:auto;font-size:.87rem;color:var(--blue);min-height:32px;padding:0 5px}
-#detail svg{width:16px;height:16px}
-#ref{margin:16px 0;font-size:.84rem;color:#536f97}
-#replay{width:100%}
-@media(max-width:500px){#detail i{display:none}#detail{font-size:.83rem;white-space:nowrap}#caption>div{gap:6px}#key{font-size:.97rem}}
-@media(max-width:360px){#detail{padding:0}#counter{padding:1px 5px}}
-.modal p{color:var(--muted);font-size:.95rem}
-#sharing{text-align:center}
-#sharing .modes{margin:16px auto 8px;justify-content:center}
-#qr{display:block;width:min(240px,65vw)!important;max-width:100%;height:auto!important;aspect-ratio:1;margin:auto}
-#address{width:100%;margin:12px 0;padding:10px;border-radius:8px;border:1px solid var(--line);color:#3e5471}
-.actions{gap:10px}
-@media(max-width:430px){.modal{padding:24px 17px 18px}.actions>*{padding-inline:7px}.modal{width:min(92vw,406px)}}
-.actions>*{flex:1}
-#save{background:var(--pale);color:var(--blue)}
-#toast{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#132743ed;color:white;padding:10px 16px;border-radius:12px;z-index:50;max-width:90%;width:max-content;pointer-events:none;font-size:.9rem}
-body.big{overflow:hidden}
-.big #player,#player:fullscreen{position:fixed;inset:0;z-index:10;height:100%;height:100dvh;width:100%;border-radius:0;border:0}
-.big #stage,#player:fullscreen #stage{min-height:0}
-.big .console{padding-bottom:max(14px,env(safe-area-inset-bottom))}
-@media(hover:hover){button:not(:disabled):hover,a:hover{background:#eaf2ff;color:#215bce}button.primary:hover{background:#174bbc;color:white}.pin:hover{box-shadow:0 2px 12px #1e63ee45}}
-@media(max-width:1080px){main.wrap{gap:14px;grid-template-columns:minmax(0,1fr) 295px}aside{padding:0 11px}.console{padding:16px 19px}.viewbar{left:13px;right:13px;top:13px}#tools{right:12px}.modes button{padding:0 10px}}
-@media(max-width:880px){
-.wrap{width:min(96%,760px)}main.wrap{grid-template-columns:1fr;padding-top:14px}
-.head{height:63px;gap:6px}.identity{gap:9px}.identity svg{width:32px;height:35px}h1{font-size:1.18rem}
-#stage{min-height:0;height:clamp(345px,49vh,530px);flex:auto}
-.big #stage{height:auto}
-#help span{display:none}.directory{padding:14px 6px 12px}.module{min-height:56px;padding:9px 12px}
-#chapters{padding:6px 0}.notice{padding:0 5px calc(env(safe-area-inset-bottom) + 12px)}
+svg{display:block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{height:100vh;height:100dvh;min-height:438px;background:white;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 clamp(14px,2.3vw,43px);background:#0b263e;color:#fff;height:72px}
+h1{margin:0;font-size:clamp(17px,2vw,25px);font-weight:650;letter-spacing:.03em}
+.brand{display:flex;align-items:center;gap:14px}
+.brand>svg{width:38px;height:38px;stroke:#59edd0}
+.brand small{display:block;color:#a4bdd0;font-size:12px;letter-spacing:.07em;margin-top:2px}
+#mode{font-size:14px;border:1px solid #4d6b7e;color:#f4faff;padding:0 15px}
+#mode:hover{background:#234863}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #cfdeeb;background:#fff;flex:none}
+nav button{font-weight:600;font-size:clamp(14px,1.5vw,18px);height:60px;position:relative;gap:12px;border-radius:0;color:#536781}
+nav button[aria-current=true]{background:#e4f8f5;color:#006559;box-shadow:inset 0 -4px #00a38c}
+nav button span{font:650 15px system-ui;color:#8094ac}
+nav button[aria-current=true] span{color:#078e7a}
+nav button:not(:last-child):after{content:"";position:absolute;right:0;width:1px;height:45%;background:#d9e3ec}
+#stage{background:linear-gradient(#f2f9ff,#c3dbe8);flex:1;position:relative;min-height:0;isolation:isolate;overflow:hidden}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+video{background:#091f32;object-fit:contain}
+#tag,#rx,#tools,#hint{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px #1836540c;background:#fffffff2;border-radius:10px}
+#tag,#rx{top:20px;font-weight:600;font-size:clamp(14px,1.5vw,19px);min-height:42px;pointer-events:none;padding:7px 16px}
+#tag{left:22px}
+#tag:before{content:"";height:19px;width:6px;background:var(--ink,#ff772b);border-radius:5px}
+#rx{right:22px;color:#08715d;font-size:15px}
+#tools{right:22px;bottom:16px;padding:3px;gap:2px}
+#tools button{width:39px}
+#tools #home{width:auto;padding:0 11px;font-size:14px;font-weight:580}
+#hint{bottom:16px;left:22px;padding:11px 14px;color:#365670;font-size:13px;pointer-events:none}
+#caption{margin:0;padding:14px 22px;background:#102f49;display:grid;place-items:center;color:#f6fcff;text-align:center;font-size:clamp(16px,1.72vw,24px);line-height:1.55;font-weight:520;min-height:66px}
+#bar{display:flex;align-items:center;gap:clamp(8px,1.5vw,22px);padding:12px clamp(14px,2.3vw,42px) max(12px,env(safe-area-inset-bottom));min-height:69px;flex-shrink:0}
+#play{color:#fff;background:#057c70;font-weight:650;padding:0 18px;min-width:125px;min-height:45px}
+#play:hover{background:#006859}
+#seek{flex:1;min-width:50px;accent-color:#058878;height:25px;width:100%;margin:0}
+time{font-size:14px;font-variant-numeric:tabular-nums;color:#3f5973;font-weight:550}
+#bar button:not(#play){min-width:38px}
+select{color:#264965;font-weight:620;font-size:15px;min-height:40px}
+#note{position:absolute;left:50%;bottom:75px;z-index:4;transform:translateX(-50%);color:white;background:#102842ed;padding:10px 15px;border-radius:7px;font-size:14px;width:max-content;max-width:90%}
+@media(max-width:740px){
+ header{height:62px}
+ .brand{gap:8px}.brand>svg{width:28px;height:28px}
+ .brand small{font-size:10px}
+ nav button{flex-direction:column;height:62px;font-size:14px;line-height:1.1;gap:4px}
+ nav button span{font-size:12px}
+ #mode{font-size:13px;padding:0 10px}
+ #tag,#rx{top:11px;font-size:13px;padding:6px 10px;gap:6px;min-height:34px}
+ #tag{left:11px}#rx{right:11px}
+ #tools{right:10px;bottom:9px}
+ #hint{display:none}
+ #caption{font-size:16px;min-height:76px;padding:12px 14px}
+ #bar{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:5px;padding:4px 12px max(9px,env(safe-area-inset-bottom))}
+ #seek{grid-area:1/1/2/-1}
+ #play{font-size:15px;min-width:102px;min-height:39px;padding:0 10px}
+ #play svg{width:16px}
+ time{text-align:center;font-size:12px}
+ select{font-size:13px}
+ #full{display:none}
 }
-@media(max-width:580px){
-.wrap{width:100%}.head{padding:0 12px;height:59px}.identity span{display:none}
-.head button{padding:0 9px;gap:5px;font-size:.88rem;min-height:38px}.head .primary{padding:0 12px}.head button svg{width:18px}
-main.wrap{padding-top:0;gap:10px}#player{border-radius:0;border-width:0 0 1px}aside{border-radius:14px;margin:0 9px}
-#stage{height:clamp(290px,42svh,405px)}
-#focus{padding:0;width:40px;min-height:40px}#focus span{display:none}.modes{padding:3px}.modes button{min-height:32px;font-size:.85rem;gap:5px;padding:0 9px}
-#tools{right:8px;padding:2px}#tools button{width:34px;min-height:36px}#tools svg{width:18px}
-#tip{font-size:.78rem;padding:5px 10px;bottom:11px}
-#compat{top:59px;bottom:auto}
-.pin{font-size:.82rem;gap:4px;min-height:33px;padding:4px 9px}.pin svg{width:15px}
-.console{padding:13px 15px 12px}#key{font-size:1.02rem}#line{font-size:.95rem;min-height:3em}
-#counter{font-size:.76rem}.controls{gap:1px}.controls button{min-width:37px;min-height:40px}.controls button i svg{width:19px;height:19px}
-#play{width:40px;min-height:40px;margin-right:3px}#clock{font-size:.81rem;margin-left:3px}#speed{padding:0 5px;font-size:.88rem}
-.track{margin-bottom:0}h2{font-size:1.08rem}.notice{margin:0 10px;font-size:.8rem}
+@media(max-width:380px){
+ nav button{font-size:12px}
+ #replay{display:none}
+ #bar{grid-template-columns:auto 1fr auto auto}
+ .brand>svg{display:none}
 }
-@media(max-width:360px){.controls button{min-width:31px}#clock{font-size:.74rem}.console{padding-inline:10px}.head{padding:0 6px}.module{gap:9px}.identity{gap:5px}}
-@media(max-height:550px) and (orientation:landscape){
-.big #player{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,300px)}
-.big .console{display:flex;flex-direction:column;justify-content:center;padding:12px}
-.big #stage{height:100%}.big .controls{flex-wrap:wrap}.big .controls button{min-width:31px}.big .space{display:none}
-.big #tip,.big #focus span,.big .modes i{display:none}.big .modes button{font-size:.83rem;padding:0 6px}
+@media(max-height:565px) and (orientation:landscape){
+ main{min-height:305px}
+ header{height:42px}.brand small,.brand>svg,#hint{display:none}
+ #mode{min-height:30px;font-size:12px}
+ nav button{flex-direction:row;font-size:13px;height:36px;min-height:36px;gap:6px}
+ #caption{min-height:35px;padding:5px 14px;font-size:14px}
+ #bar{display:flex;min-height:46px;padding:3px 12px;gap:8px}
+ #play{min-height:35px;font-size:14px;min-width:104px}
+ #tag,#rx{top:6px;min-height:29px;padding:4px 9px;font-size:12px}
+ #tools{bottom:5px;right:9px;padding:0}#tools button{width:33px;min-height:32px}
 }
-#study{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 17px;background:#fff;border-bottom:1px solid var(--line)}
-#study .modes{display:flex;background:#edf2fa;border-radius:12px}
-#study [aria-pressed=true]{color:#134ab8;background:white;box-shadow:0 1px 4px #0d24491c}
-#study small{color:var(--muted);font-size:.84rem}
-#theater{position:relative;background:#0b2033;display:flex;flex:1;min-height:0;justify-content:center;align-items:center}
-#film{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:100%}
-#tapPlay{position:absolute;inset:0;width:100%;height:100%;color:white;justify-content:start;align-items:end;padding:0 0 15% 5%;border-radius:0;background:none}
-#tapPlay span{display:flex;gap:9px;align-items:center;border-radius:100px;min-height:44px;padding:8px 18px;background:#0b2239e6;border:1px solid #fff9;box-shadow:0 2px 14px #00182933}
-#tapPlay.running span{display:none}
-#tapPlay:hover span{background:#114dcc}
-#theater.waiting #tapPlay:after{content:'正在加载视频…';position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:#061e36db;color:#fff;padding:8px 12px;border-radius:10px}
-#theater:not([hidden])+ #stage{visibility:hidden;position:absolute;top:0;left:0;width:1px;height:1px;min-height:0;pointer-events:none;overflow:hidden}
-.big #theater{overflow:hidden}
-.big #film{position:absolute;inset:0;height:100%}
-@media(max-width:580px){#study{padding:9px 10px;gap:5px}#study .modes button{gap:6px;font-size:.86rem}#study small{font-size:.75rem}#tapPlay span{font-size:.8rem;min-height:35px;padding:6px 11px}#tapPlay svg{width:16px;height:16px}#tapPlay{padding:0 0 13% 4%}}
-@media(max-width:370px){#study .modes button{padding:0 6px}#study small{max-width:76px;line-height:1.25}}
-@media(max-height:550px) and (orientation:landscape){.big #study{grid-column:1;grid-row:1;z-index:1;padding:3px 8px}.big #study small{display:none}.big .console{grid-column:2;grid-row:1/span 2}.big #player{grid-template-rows:44px 1fr}.big #stage,.big #theater{grid-column:1;grid-row:2}}
-@media(min-width:881px) and (max-height:900px){
- .head{height:59px}main.wrap{padding-top:13px;gap:10px 18px}#study{padding-block:6px}
- .directory{padding-block:12px}.module{min-height:52px;padding:7px 10px}.step{min-height:32px}
- #chapters{padding-block:5px}.footer{padding-block:9px}.footer button{min-height:40px}
- .console{padding:10px 18px 11px}#line{margin-top:3px;font-size:.94rem}
- #stage{min-height:clamp(320px,calc(100dvh - 328px),560px)}
- #theater{min-height:clamp(300px,calc(100dvh - 328px),560px)}
- #film{position:absolute;height:100%;inset:0}
- #tapPlay{padding-bottom:11%}
+nav b,nav em{font:inherit}
+#notice{position:absolute;left:22px;top:72px;z-index:2;font-size:14px;padding:6px 10px;color:white;background:#503c7edb;border-radius:6px;pointer-events:none}
+@media(max-width:900px){nav button{gap:6px;font-size:14px}}
+@media(max-width:740px){
+ nav button{font-size:clamp(11px,3.1vw,14px);gap:4px}
+ nav em{display:none}
+ #notice{top:50px;left:11px;font-size:11px}
+ #rx{font-size:12px}
+ h1{font-size:clamp(14px,4.4vw,18px)}
 }
-#practice{margin-left:auto;min-height:32px;background:#e7f6f4;color:#066b64;font-size:.86rem;padding-inline:9px;white-space:nowrap}
-#detail{margin-left:0}
-#review h2{font-size:1.1rem}
-#ask{margin:18px 0 12px;line-height:1.55;font-size:1.05rem}
-#answers{display:grid;gap:8px;margin-bottom:14px}
-#answers button{justify-content:flex-start;text-align:left;border:1px solid #d4e1ee;padding-block:8px;min-height:48px;background:#f6f9fd}
-#answers .right{color:#086454;background:#e0f8f1;border-color:#57b299}
-#answers .wrong{color:#813815;background:#fff0e6;border-color:#e9a76c}
-#basis{font-size:.8rem;margin-top:6px}
-#returnToStep{width:100%;margin-top:15px}
-@media(max-width:580px){#caption>div{flex-wrap:wrap;gap:5px}#practice{padding-inline:6px;font-size:.79rem}#detail{padding:0 2px;font-size:.79rem}#key{font-size:.91rem}#counter{padding-inline:5px}}
-@media(max-width:355px){#caption #counter{display:none}}
-@media(min-width:881px) and (max-width:1080px){#caption>div{gap:5px}#key{font-size:1.01rem}}
-@media(max-height:550px) and (orientation:landscape){.big #caption>div{flex-wrap:wrap}}
-
-#indexTabs,#pages{display:grid;gap:4px;padding:4px;border-radius:11px;background:#eff4fb}
-#indexTabs{grid-template-columns:1fr 1fr;margin:10px 0 0}
-#indexTabs button,#pages button{min-height:35px;color:#486380;border-radius:8px}
-#indexTabs [aria-pressed=true],#pages [aria-pressed=true]{color:#154fc7;background:white;box-shadow:0 1px 4px #1a426c22}
-#lab{color:#105bc8;white-space:nowrap}
-#screenIndex{padding:6px 0;flex:1}
-#screenIndex>div{display:flex;align-items:center;padding:5px 0;border-bottom:1px solid #edf2f8}
-#screenIndex button:first-child{display:flex;flex:1;justify-content:flex-start;gap:8px;min-height:47px;padding:0 7px}
-#screenIndex span,#screenIndex time{font-size:.76rem;color:#59718c;font-variant-numeric:tabular-nums}
-#screenIndex b{font-size:.9rem}#screenIndex time{margin-left:auto}
-#screenIndex button:last-child{font-size:.81rem;min-height:36px;color:#1252be;padding:0 10px}
-#screenIndex [aria-current=true]{background:#e9f1ff;color:#1956c2}
-#filmHot{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
-#theater.hasPage #tapPlay span{display:none}
-#filmHot .spot,#zones .spot{position:absolute;pointer-events:auto;min-width:0;min-height:0;padding:0;display:block;border-radius:4px;background:transparent;touch-action:manipulation}
-#zones .spot:focus-visible,#filmHot .spot:focus-visible{outline:3px solid #ffb244;outline-offset:1px}
-@media(hover:hover){#filmHot .spot:hover,#zones .spot:hover{background:#51dfed29;box-shadow:inset 0 0 0 2px #22e2ea,0 0 0 1px #03334180}}
-#drill{width:min(1540px,97vw);max-width:97vw;max-height:96vh;max-height:96dvh;margin:auto;padding:16px 20px 18px;border-radius:19px;background:#fff;overflow:auto;overscroll-behavior:contain}
-body:has(#drill[open]){overflow:hidden}
-.dhead,.dhead>div,.taskTop,#toolbar{display:flex;gap:12px;align-items:center}
-.dhead,.taskTop{justify-content:space-between}
-.dhead{margin:0 0 10px}.dhead strong{font-size:1.22rem}
-#labCount{font-size:.87rem;color:#12624f;background:#e1f7ed;border-radius:30px;padding:4px 10px}
-#dismiss{color:#305270;background:#eff4fa;min-height:38px}
-#pages{grid-template-columns:repeat(10,1fr);margin:0 auto 14px}
-#pages button{padding:0 3px;font-size:.9rem;gap:3px;white-space:nowrap}
-#pages .finished:after{content:'✓';color:#067261;font-weight:700}
-.dbody{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,338px);align-items:start}
-.practiceScene{min-width:0;border-radius:13px;overflow:hidden;background:#0f2237;color:white}
-#toolbar{padding:6px 12px 6px 18px;gap:6px}
-#toolbar strong{margin-right:auto}
-#toolbar button{color:#f7fbff;min-height:34px;background:#243c57;padding:0 12px;font-size:.86rem;border-radius:7px}
-#toolbar button[aria-pressed=true],#toolbar button:hover{background:#2b619c}
-#viewport{overflow:auto;min-height:1px;aspect-ratio:16/9;background:#091321;scrollbar-width:thin}
-#replica{position:relative;width:100%;aspect-ratio:16/9}
-#replicaImg{display:block;width:100%;height:auto}
-#evidence{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5%;background:#101d2d}
-#evidence img{display:block;width:88%;height:39%;object-fit:contain}
-#viewport.zoomed #replica,#viewport.zoomed #evidence{width:max(172%,1060px);height:auto;aspect-ratio:16/9}
-#scope{color:#bed0df;text-align:center;padding:8px;font-size:.8rem}
-#taskBox{display:flex;flex-direction:column;padding:17px;background:#f4f8fd;border:1px solid #dde7f2;border-radius:13px;min-width:0;gap:10px}
-#taskNum{font-size:.9rem;color:#165bcf;font-weight:650}
-#revisit{min-height:31px;font-size:.81rem;padding:0 5px;color:#49617c}
-#taskBox h2{font-size:1.13rem;line-height:1.48;color:#112c4b}
-.direction{font-size:.86rem;color:#4e6682}
-#choices{display:grid;gap:7px;counter-reset:choice}
-#choices button{background:white;border:1px solid #d8e4f0;color:#203956;justify-content:flex-start;text-align:left;padding:7px 10px;gap:9px;counter-increment:choice;line-height:1.28}
-#choices button:before{content:counter(choice,upper-alpha);color:#486485;background:#f0f5fb;min-width:25px;text-align:center;border-radius:6px;font-size:.8rem;padding:4px 0}
-#choices button:hover{border-color:#2366de}
-#feedback{color:#86521b;line-height:1.56;font-size:.91rem;min-height:3.1em}
-#choices button.right,#feedback.right{color:#09604d}
-#choices button.right{border-color:#11a87c;background:#dbfcf0}
-#choices button.miss,#feedback.miss{color:#9a3d20}
-#choices button.miss{background:#fff0e9;border-color:#ee8d6e}
-#zones .spot.right,#zones .spot.hint,#zones .spot.miss{background:#ffac3025;box-shadow:inset 0 0 0 3px #ffad45,0 0 0 2px #201a07;z-index:1}
-#zones .spot.right{background:#29edbd28;box-shadow:inset 0 0 0 3px #20f2b5,0 0 0 2px #013229}
-#zones .spot.miss{background:#ee601b20;box-shadow:inset 0 0 0 3px #ff785d,0 0 0 2px #52131a}
-#advance:not(.primary){background:#e0ecff;color:#134cb4}
-#watch{color:#174e9f;min-height:38px}
-@media(min-width:881px){
- #screenIndex,#chapters{overflow-y:auto;scrollbar-width:thin}#chapters{padding:7px 0}
- body:not(.big) #player,aside{height:clamp(580px,calc(100dvh - 152px),930px)}
- #film{position:absolute;height:100%;inset:0}
- #screenIndex>div{padding:1px 0}#screenIndex button:first-child{min-height:clamp(38px,5.1dvh,57px)}
- .directory{padding:13px 6px}.footer{padding-block:10px}.module{min-height:50px}
- #theater:not([hidden]){min-height:0;aspect-ratio:auto;flex:1 1 0}
- #stage{min-height:0}
+@media(max-height:565px) and (orientation:landscape){
+ #notice{top:43px;left:18px;font-size:11px}
+ nav button{font-size:12px}
 }
-@media(min-width:881px) and (max-height:900px){
- body:not(.big) #player,aside{height:clamp(545px,calc(100dvh - 120px),780px)}
- .module{min-height:40px;padding:4px 9px}.module>i{width:29px;height:29px;border-radius:8px}
- .module>i svg{width:18px;height:18px}.chapter{margin:1px 0}.step{min-height:29px;font-size:.88rem}.steps{padding-bottom:5px}
- .directory{padding-block:8px}#indexTabs{margin-top:6px}#chapters{padding-block:4px}
- .footer{padding-block:6px}.footer button{min-height:37px}#screenIndex{padding-block:2px}
- #study{padding:4px 10px}.track{height:21px;margin-bottom:1px}.console{padding:7px 16px}
- .controls button,#detail{min-height:34px}#play{min-height:38px;width:38px;min-width:38px}
+#jump{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;padding:0 14px;min-height:38px;border-radius:9px;font-size:14px;background:#24435b;color:white;white-space:nowrap}
+#jump select{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0}
+#jump:hover{background:#2b516e}
+#jump:focus-within{outline:2px solid #f0c88c}
+#jump svg{width:16px;height:16px}
+@media(max-width:740px){
+ header{gap:7px;padding-inline:10px}
+ #jump{font-size:13px;padding:0 9px;gap:3px}
+ #jump i{display:none}
+ #mode{padding:0 8px}
+ .brand>svg{display:none}
+ h1{font-size:clamp(13px,4.15vw,18px)}
+ #rx{max-width:47%;white-space:nowrap;padding-inline:7px;font-size:clamp(10px,2.78vw,13px)}
+ #tag{max-width:48%;font-size:clamp(11px,3.01vw,13px)}
 }
-@media(min-width:881px) and (max-height:810px){
- body:not(.big) #theater:not([hidden])~.console #line{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
- #screenIndex button:first-child{min-height:clamp(35px,5.44dvh,43px)}
- #indexTabs button{min-height:32px}.directory{padding-block:6px}.head{height:53px}
-}
-#filmHot .glass{border:1.5px solid #61f9dd;box-shadow:0 0 0 1px #133651b0,0 0 8px #57f1cd45}
-#filmHot .glass:focus-visible,#filmHot .glass:hover{background:#17588542;outline:2px solid #ffc152}
-
-@media(max-width:1140px){#study small{display:none}#taskBox{padding:12px;gap:8px}.dbody{gap:10px}#pages button{font-size:.82rem}#pages{grid-template-columns:repeat(5,1fr)}#drill{padding:12px}}
-@media(max-width:880px){
- #theater{aspect-ratio:16/9;flex:0 0 auto}.big #theater{aspect-ratio:auto;flex:1 1 0}
- .dbody{display:block}#taskBox{margin-top:10px}#choices{grid-template-columns:repeat(3,minmax(0,1fr))}
- #choices button{font-size:.84rem;padding:6px;gap:6px}#feedback{min-height:auto}#toolbar{padding:5px 10px}
- #drill{width:100vw;max-width:100vw;max-height:100vh;max-height:100dvh;border-radius:10px}
-}
-@media(max-width:580px){
- #study{padding:7px 8px}#study .modes{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
- #study .modes button{white-space:nowrap;gap:4px;padding:0 3px}
- #pages button{font-size:.75rem;padding:0;white-space:normal;line-height:1.18}
- #pages{margin-bottom:8px;gap:3px;padding:3px}#drill{padding:8px 7px max(10px,env(safe-area-inset-bottom))}
- .dhead{margin-bottom:6px}.dhead strong{font-size:1.03rem}.dhead>div{gap:6px}#labCount{font-size:.74rem;padding:3px 7px}
- #dismiss,#toolbar button{font-size:.79rem;gap:4px;padding:0 9px}#toolbar strong{font-size:.85rem}#scope{font-size:.72rem;padding:5px}
- #choices button:before{display:none}#choices button{justify-content:center;text-align:center}
- #taskBox{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:7px}#taskBox h2{font-size:1rem}
- #taskBox>*{grid-column:1/-1}#taskBox #advance,#taskBox #watch{grid-column:auto}#feedback:empty{display:none}
- #watch,#advance{font-size:.83rem;padding:0 5px}.direction{font-size:.8rem}
- #viewport.zoomed{aspect-ratio:1.4}
-}
-@media(max-width:370px){#study .modes i{display:none}#screenIndex button:first-child{gap:4px}}
-@media(min-width:881px) and (max-height:810px){#drill{padding:9px 12px}.dhead{margin-bottom:6px}#pages{grid-template-columns:repeat(10,1fr);margin-bottom:8px}#taskBox{gap:7px;padding:12px}.practiceScene{width:min(100%,calc((96dvh - 201px)*16/9));margin:auto}#toolbar{padding-block:4px}}
-@media(min-width:881px) and (max-height:590px){.practiceScene{width:100%}}
-
-#offlineFlag{font-size:.9rem;background:#e3f7ef;padding:6px 12px;color:#10684f;border-radius:10px;font-weight:600;white-space:nowrap}
-body:not(.ready) main,body:not(.ready) #help,body:not(.ready) dialog{display:none!important}
-#preview{max-width:890px;width:94%;margin:24px auto;padding:clamp(16px,3vw,34px);background:white;border:1px solid #d6e4f3;border-radius:18px}
-#preview h2{font-size:1.25rem;color:#174984;margin:0 0 10px}
-#preview p{line-height:1.65;margin-bottom:10px;font-size:1rem;color:#27405d}
-#preview video{width:100%;display:block;min-height:1px;aspect-ratio:16/9;border-radius:8px;background:#102e48}
-#preview .muted{font-size:.93rem;color:#506680;margin:14px 0 0}
-@media(max-width:390px){#offlineFlag{font-size:.79rem;padding:5px 9px}}
-#preview audio{display:block;width:100%;margin:18px 0}
-#film{display:block;object-fit:contain}
-#audioBox{display:flex;align-items:center;gap:15px;border-bottom:1px solid #e0e8f4;padding:0 0 10px;margin:0 0 9px}
-#audioButtons{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:7px;min-width:335px}
-#audioButtons button{white-space:nowrap;border-radius:9px;padding:0 12px;min-height:40px;font-weight:600}
-#audioButtons button:not(.primary){color:#1650ad;background:#edf4ff}
-#audioButtons button:not(.primary):hover{color:#124b94;background:#dceaff}
-#audioState{font-size:.84rem;color:#43617c;line-height:1.42}
-#audioState.warning{color:#a04213;font-weight:600}
-@media(min-width:881px) and (max-height:850px){
- #audioBox{padding-bottom:6px;margin-bottom:6px}
- #audioButtons button{min-height:35px}
-}
-@media(max-width:1100px){
- #audioBox{gap:8px}#audioButtons{min-width:295px}
- #audioButtons button{padding-inline:9px;font-size:.86rem}#audioState{font-size:.79rem}
-}
-@media(max-width:640px){
- #audioBox{display:block;margin-bottom:10px;padding-bottom:7px}
- #audioButtons{min-width:0;gap:7px}#audioButtons button{font-size:.93rem;padding-inline:3px;min-height:44px}
- #audioState{margin-top:6px;text-align:center;font-size:.8rem}#offlineFlag{font-size:.79rem;padding-inline:8px}
-}
-@media(max-width:365px){#audioButtons button{font-size:.83rem}.head{gap:5px}#offlineFlag{font-size:.73rem;padding-inline:6px}}
-@media(max-height:550px) and (orientation:landscape){.big #audioBox{display:block}.big #audioButtons{min-width:0;gap:3px}.big #audioButtons button{min-height:34px;padding:0 2px;font-size:.77rem}.big #audioState{font-size:.72rem;margin-top:3px}.big .console{overflow:auto;justify-content:start}}
-
-#preview{max-width:760px;width:calc(100% - 20px);margin:12px auto 24px;padding:clamp(12px,3vw,24px);border-radius:16px}
-#preview[hidden],.ready #preview{display:none!important}
-#preview .mark8{color:#1558c0;font-weight:650;font-size:.8rem;letter-spacing:.09em}
-#preview h2{font-size:1.35rem;color:#102d53;margin:.32em 0}
-#preview p{margin:.4em 0 .8em;line-height:1.65;font-size:.94rem}
-#preview .note8{font-size:.83rem;color:#536984}
-#preview audio{margin:10px 0 12px;width:100%}
-#preview input{accent-color:#145fdf}
-#preview .pick8{position:absolute;opacity:0;width:1px;height:1px}
-#preview .tab8{display:inline-block;box-sizing:border-box;width:50%;text-align:center;line-height:44px;border-bottom:2px solid #dce5f2;color:#41587b;font-weight:650;cursor:pointer}
-#preview .pick8:checked+.tab8{background:#ecf4ff;color:#1257c8;border-bottom-color:#2069ea}
-#preview .pick8:focus-visible+.tab8{outline:2px solid #145fdf}
-#pages8:checked~.quiz8,#quiz8:checked~.pages8{display:none}
-#preview details{border-bottom:1px solid #dce5f2;margin:0}
-#preview summary{font-weight:650;line-height:1.4;cursor:pointer;padding:16px 4px;color:#183d6e}
-#preview summary time{float:right;color:#59728e;font-weight:500;font-size:.87rem;font-variant-numeric:tabular-nums}
-#preview summary span{color:#1a61ca;margin-right:.6em;font-size:.84rem}
-#preview img{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0 8px}
-#preview figure{margin:4px 0 20px}
-#preview h3{font-size:1rem;color:#153256;margin:10px 0}
-#preview h3 time{display:inline-block;color:#1760c8;margin-right:.5em;font-variant-numeric:tabular-nums;font-size:.82rem}
-#preview fieldset{padding:0 0 14px;margin:18px 0;border:0;min-width:0}
-#preview legend{color:#143259;font-weight:600;line-height:1.5;padding:0}
-#preview .option8{display:block;padding:11px;margin:6px 0;border-radius:9px;background:#f3f7fc;cursor:pointer;color:#17385d}
-#preview .option8 input{width:18px;height:18px;vertical-align:middle;margin:0 9px 2px 0}
-#preview .option8 span{display:none;padding:5px 0 0 27px;color:#a2480d;font-size:.91rem;line-height:1.6}
-#preview .option8 input:checked~span{display:block}
-#preview .option8 input:checked~b{color:#164eb5}
-#preview .option8 b{font-weight:550}
-#preview .ok8 span{color:#05674e}
-#preview .foot8{padding-top:12px}
-@media(max-width:360px){#preview .tab8{font-size:.88rem}#preview summary{font-size:.92rem}}
+@media(max-height:565px) and (orientation:landscape){#jump{min-height:30px;font-size:12px}}
+#start3d{position:absolute;z-index:3;left:50%;bottom:13%;transform:translateX(-50%);padding:0 21px;background:#046f66;color:white;box-shadow:0 3px 12px #0b334220;border:1px solid #c8f1e7;min-height:47px;letter-spacing:.025em;font-size:16px;font-weight:620}
+#start3d:hover{background:#005e57}
+#note{white-space:normal;text-align:center}
+@media (max-height:570px) and (orientation:landscape){#start3d{display:none}}
+@media (max-width:400px){#mode{font-size:12px;padding-inline:6px}#jump{gap:0;padding-inline:5px}.brand small{font-size:9px}}
 
 </style>
-
-
-<!--
-The MIT License
-
-Copyright © 2010-2023 three.js authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
--->
-<style>#preview #movie{width:100%;height:auto}#film>#movie,#film>#backupCanvas{display:block;width:100%;height:100%;object-fit:contain;max-height:100%}#film{overflow:hidden}#retryVideo{padding:3px 7px;color:#175acf;background:#eef5ff}#audioState.warning{font-size:.8rem}#audioButtons button{white-space:nowrap}#preview .note8{margin-top:12px}@media(max-width:365px){#audioButtons button{font-size:.81rem}}</style>
-<meta name="referrer" content="no-referrer"></head>
+</head>
 <body>
-<header><div class="wrap head">
-<div class="identity">
-<svg width="40" height="42" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M20 1 38 11 20 21 2 11Z" fill="#347cff"/><path d="M2 14 18.5 23v18L2 31Z" fill="#1749c9"/><path d="M38 14 21.5 23v18L38 31Z" fill="#549bff"/><path d="m14 8 12 6m0-6-12 6" stroke="white" stroke-width="3.4"/></svg>
-<h1>库发一体机</h1><span>药房设备交互课堂</span></div>
-<button id="help" class="light" aria-label="操作帮助"><i data-i="help"></i><span>操作帮助</span></button>
-<span id="offlineFlag">互动课堂 V09</span>
-</div></header>
-<section id="preview"><div class="mark8">IW2　/　视频预览</div><h2>库发一体机教学视频</h2><video id="movie" width="1280" height="720" controls playsinline webkit-playsinline x5-playsinline preload="metadata" aria-label="库发一体机教学视频，含中文讲解和字幕" poster="./images/1c2a2d1eb5ef9fa7.jpg" src="./media/course.mp4"></video><p class="note8">点画面播放视频。屏幕实训和 3D 演示加载后会自动显示。若一直停留在预览页，请用系统浏览器打开。</p><details><summary>备用旁白</summary><p>先暂停视频，再点下方的播放键听讲解。</p><audio id="narration" preload="none" controls playsinline webkit-playsinline x-webkit-airplay="allow" src="./media/voice.mp3"></audio></details><input class="pick8" type="radio" name="read8" id="pages8" checked><label for="pages8" class="tab8">图文讲解 · 7 章</label><input class="pick8" type="radio" name="read8" id="quiz8"><label for="quiz8" class="tab8">识图练习 · 30 题</label><div class="pages8"><details><summary><time>00:00</time><span>01</span>设备简介</summary><figure><h3><time>00:00</time>认识库发一体机</h3><img src="./images/867be842eaf981ed.webp" id="pic8-0" loading="lazy" decoding="async" width="1280" height="720" alt="认识库发一体机"><figcaption><p>面向设备，先看中间的扫码核对区。左右各有三个分区，窗口下方是黑色操作台。</p></figcaption></figure><figure><h3><time>00:10</time>对照分区和窗口</h3><img src="./images/aad204d8058059df.webp" id="pic8-1" loading="lazy" decoding="async" width="1280" height="720" alt="对照分区和窗口"><figcaption><p>看右边的三组窗口，先找上方的分区字母。再看窗口编号。每组从左到右，依次是一号、二号、三号。</p></figcaption></figure><figure><h3><time>00:23</time>观察库内通道</h3><img src="./images/a443c97330026574.webp" id="pic8-2" loading="lazy" decoding="async" width="1280" height="720" alt="观察库内通道"><figcaption><p>透过观察窗，可以看到两侧货架上的蓝色料箱。中间是轨道和升降机构，负责搬运料箱。</p></figcaption></figure><figure><h3><time>00:34</time>读懂拓扑总览</h3><img src="./images/b2627f6a76f1ef9c.webp" id="pic8-3" loading="lazy" decoding="async" width="1280" height="720" alt="读懂拓扑总览"><figcaption><p>在拓扑总览里，出入口统计覆盖整台设备。这里显示十八个出入口。交接时，还要看本机负责的范围。</p></figcaption></figure><figure><h3><time>00:47</time>检查设备连接</h3><img src="./images/f3ebab0a9ddc91f0.webp" id="pic8-4" loading="lazy" decoding="async" width="1280" height="720" alt="检查设备连接"><figcaption><p>打开设备页面，查看连接总览，确认设备在线情况。还要检查现场和报警。安全门、急停或互锁异常时，不得启动。</p></figcaption></figure></details><details><summary><time>01:01</time><span>02</span>信息录入</summary><figure><h3><time>01:01</time>查找或新增药品</h3><img src="./images/e59c0b24b3bcc06e.webp" id="pic8-5" loading="lazy" decoding="async" width="1280" height="720" alt="查找或新增药品"><figcaption><p>在主数据中选择药品维护，先检索现有资料。需要新增时，点右上角的新增药品，核对资料后保存，确认已启用。</p></figcaption></figure><figure><h3><time>01:16</time>建立药箱档案</h3><img src="./images/c9af533040490790.webp" id="pic8-6" loading="lazy" decoding="async" width="1280" height="720" alt="建立药箱档案"><figcaption><p>切换到药箱维护，找到新增药箱的入口。录入箱码、二维码和箱型。确认编码没有重复，再保存。</p></figcaption></figure><figure><h3><time>01:28</time>登记箱内药品</h3><img src="./images/33a77413a4d12c2b.webp" id="pic8-7" loading="lazy" decoding="async" width="1280" height="720" alt="登记箱内药品"><figcaption><p>在箱体药品登记中，先扫箱码，再扫药品条码或追溯码。核对批号、效期和数量，登记后检查结果。</p></figcaption></figure></details><details><summary><time>01:41</time><span>03</span>上药入库</summary><figure><h3><time>01:41</time>选择交接工位</h3><img src="./images/6adcbeac91d0b45a.webp" id="pic8-8" loading="lazy" decoding="async" width="1280" height="720" alt="选择交接工位"><figcaption><p>在箱体交接页面，先看本机负责的区域。本例有七个工位。按实际任务选择工位，确认工位空闲、指示灯和安全状态正常。</p></figcaption></figure><figure><h3><time>01:56</time>扫码并核对交接</h3><img src="./images/f575ed25cd7c0366.webp" id="pic8-9" loading="lazy" decoding="async" width="1280" height="720" alt="扫码并核对交接"><figcaption><p>把箱体放在指定位置，用本机扫码枪读取箱码。核对工位、箱码、药品和任务。内容一致，才按提示确认交接。</p></figcaption></figure><figure><h3><time>02:10</time>确认入库位置</h3><img src="./images/4e1674383fcdb225.webp" id="pic8-10" loading="lazy" decoding="async" width="1280" height="720" alt="确认入库位置"><figcaption><p>核对目标仓和库位，再确认箱体、药品、数量和位置。按流程提交入库确认。搬运结束后，核验实际位置。</p></figcaption></figure><figure><h3><time>02:23</time>核对库存记录</h3><img src="./images/a324c05227ef2267.webp" id="pic8-11" loading="lazy" decoding="async" width="1280" height="720" alt="核对库存记录"><figcaption><p>在库存查询中输入箱码。选中记录，查看右侧的明细。再核对库存流水，检查数量、位置和处理结果。</p></figcaption></figure><figure><h3><time>02:36</time>识别空查询结果</h3><img src="./images/d7f6ed25a775aaf2.webp" id="pic8-12" loading="lazy" decoding="async" width="1280" height="720" alt="识别空查询结果"><figcaption><p>如果列表显示暂无符合条件的数据，先检查检索条件。结果为空，只表示本次没有匹配记录。上方的异常库存要单独查看。</p></figcaption></figure></details><details><summary><time>02:50</time><span>04</span>加药供箱</summary><figure><h3><time>02:50</time>筛选可用箱体</h3><img src="./images/0fbbabc2f702549b.webp" id="pic8-13" loading="lazy" decoding="async" width="1280" height="720" alt="筛选可用箱体"><figcaption><p>补药前，先核对批号、效期、库存状态和当前位置。进入补药供箱与回收，筛选可用箱体。锁定的箱体不能参与正常补药。</p></figcaption></figure><figure><h3><time>03:05</time>核对单箱任务</h3><img src="./images/9553cdb6ff8c9d04.webp" id="pic8-14" loading="lazy" decoding="async" width="1280" height="720" alt="核对单箱任务"><figcaption><p>区分取箱仓、接口仓和回收仓。拓扑页面可以帮助理解仓库关系。回到补药供箱页面，核对目标接口及关键配置，再创建单箱补药任务。</p></figcaption></figure><figure><h3><time>03:22</time>跟随取箱与传输</h3><img src="./images/ff286f6126e0766f.webp" id="pic8-15" loading="lazy" decoding="async" width="1280" height="720" alt="跟随取箱与传输"><figcaption><p>观察取箱和去程传输。料箱到达接口后，会进入抬升交接阶段。在执行监控中核对任务阶段、箱码和实际位置，留意报警。</p></figcaption></figure><figure><h3><time>03:37</time>辨认交接条件</h3><img src="./images/94b5e6305a10755c.webp" id="pic8-16" loading="lazy" decoding="async" width="1280" height="720" alt="辨认交接条件"><figcaption><p>绿色的允许交接，显示的是当前交接端的状态。补药机接口和抬升结构都允许交接时，按提示确认，再等待补药机反馈。</p></figcaption></figure></details><details><summary><time>03:52</time><span>05</span>回箱与核验</summary><figure><h3><time>03:52</time>核对回箱读码</h3><img src="./images/efa58536359da49e.webp" id="pic8-17" loading="lazy" decoding="async" width="1280" height="720" alt="核对回箱读码"><figcaption><p>料箱返回后，等待二级库读码。把实读箱码和任务箱码进行比对。如果不一致，立即停止交接或搬运确认，记录并联系数据管理人员。</p></figcaption></figure><figure><h3><time>04:08</time>等待稳定称重</h3><img src="./images/a78b3ad02b6a1344.webp" id="pic8-18" loading="lazy" decoding="async" width="1280" height="720" alt="等待稳定称重"><figcaption><p>等称重结果稳定，再核对读数。读码失败或称重异常的箱体，只能进入锁定待处理位置，不得自动结算库存。</p></figcaption></figure><figure><h3><time>04:22</time>确认回收入库</h3><img src="./images/dfdbd76f9ba7b8df.webp" id="pic8-19" loading="lazy" decoding="async" width="1280" height="720" alt="确认回收入库"><figcaption><p>读码和称重都正常后，选择回收仓和目标库位，确认回收入库。再核对库存快照、库存流水和任务阶段。</p></figcaption></figure><figure><h3><time>04:36</time>追查任务异常</h3><img src="./images/d1690c734d653224.webp" id="pic8-20" loading="lazy" decoding="async" width="1280" height="720" alt="追查任务异常"><figcaption><p>库存页面可以查看异常库位。要追查任务，请进入监控模块。用任务号或箱码查询。在阶段时间线上，核对设备事件、流水和异常记录。</p></figcaption></figure></details><details><summary><time>04:53</time><span>06</span>螺旋滑道</summary><figure><h3><time>04:53</time>找到滑道入口</h3><img src="./images/fe8c51502a918ea5.webp" id="pic8-21" loading="lazy" decoding="async" width="1280" height="720" alt="找到滑道入口"><figcaption><p>现在看配药端。上方出口连接一条白色的螺旋滑道。这里展示小包装的下行路径，和整箱供药分开观察。</p></figcaption></figure><figure><h3><time>05:06</time>观察螺旋下行</h3><img src="./images/c8b10942a6ac8bf5.webp" id="pic8-22" loading="lazy" decoding="async" width="1280" height="720" alt="观察螺旋下行"><figcaption><p>跟着橙色标记，沿白色弯道向下看。注意药盒绕着立柱下行的方向。动画速度仅作示意。</p></figcaption></figure><figure><h3><time>05:17</time>定位接药篮</h3><img src="./images/05971cc62661294a.webp" id="pic8-23" loading="lazy" decoding="async" width="1280" height="720" alt="定位接药篮"><figcaption><p>顺着立柱向下，找到滑道末端。下方是白色的接药篮。它和交接窗口的蓝色料箱，用途不同。</p></figcaption></figure></details><details><summary><time>05:29</time><span>07</span>发药机与配药台</summary><figure><h3><time>05:29</time>辨认发药机上药页</h3><img src="./images/9a5a3009bf114eca.webp" id="pic8-24" loading="lazy" decoding="async" width="1280" height="720" alt="辨认发药机上药页"><figcaption><p>现在看发药机。上药页的上方，是药品追溯码输入区。下方的系统消息显示识别失败。先核对码的类型，不要把失败当成上架成功。</p></figcaption></figure><figure><h3><time>05:46</time>查看发药机储位</h3><img src="./images/a71a1f23a682fc7a.webp" id="pic8-25" loading="lazy" decoding="async" width="1280" height="720" alt="查看发药机储位"><figcaption><p>在发药机的库存菜单中，选择储位，先看单元和层号。左边是储位药品数据，右边是明细。这里和二级库的整箱库存要分开看。</p></figcaption></figure><figure><h3><time>06:01</time>读懂发药进度</h3><img src="./images/9c19658f8009c6ca.webp" id="pic8-26" loading="lazy" decoding="async" width="1280" height="720" alt="读懂发药进度"><figcaption><p>发药进度页面分成三栏，左边是排队处方，中间显示当前处方明细。右边是发药任务。照片中队列为空，没有展示实际发药的过程。</p></figcaption></figure><figure><h3><time>06:17</time>认识配药台</h3><img src="./images/a6330658f4724381.webp" id="pic8-27" loading="lazy" decoding="async" width="1280" height="720" alt="认识配药台"><figcaption><p>配药台上方是窗口列表。下面按混发、直发和已调配处方分类。右边是处方明细。回顾一下，先认清所在终端，再查找对应的功能。</p></figcaption></figure></details></div><div class="quiz8"><details open><summary><time>3 题</time><span>01</span>基础资料</summary><img src="./images/33fbf3bf1384c057.png" id="panel8-master" loading="lazy" decoding="async" width="1280" height="720" alt="基础资料"><fieldset><legend>1．新增药品前，在哪里查找已有档案？</legend><label class="option8"><input name="quiz8-1" type="radio"><b>新增药品</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-1" type="radio"><b>检索</b><span>答对了。可按编码、名称、规格、厂家或拼音码检索。查重后再根据需要新增。</span></label><label class="option8"><input name="quiz8-1" type="radio"><b>药品总数</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．要维护实体箱的档案，应选哪个页签？</legend><label class="option8 ok8"><input name="quiz8-2" type="radio"><b>药箱维护</b><span>答对了。药箱维护用于管理箱码、二维码和箱型。照片只拍到了入口。</span></label><label class="option8"><input name="quiz8-2" type="radio"><b>药品维护</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-2" type="radio"><b>箱体药品登记</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．已有药箱档案，在哪里关联箱内药品？</legend><label class="option8"><input name="quiz8-3" type="radio"><b>药箱维护</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-3" type="radio"><b>新增药品</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-3" type="radio"><b>箱体药品登记</b><span>答对了。在箱体药品登记中先核对箱码，再关联药品。登记后的界面未拍到。</span></label></fieldset></details><details><summary><time>3 题</time><span>02</span>仓库拓扑</summary><img src="./images/536e9286238d36e8.png" id="panel8-topo" loading="lazy" decoding="async" width="1280" height="720" alt="仓库拓扑"><fieldset><legend>1．在哪张统计卡上能读到全库 18 个交接窗口？</legend><label class="option8"><input name="quiz8-4" type="radio"><b>货位</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-4" type="radio"><b>传输线</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-4" type="radio"><b>出入口</b><span>答对了。全库共有 18 个出入口。当前出入库端只负责其中一部分。</span></label></fieldset><fieldset><legend>2．右侧哪个区域能看出两台出入库端各自的分区？</legend><label class="option8"><input name="quiz8-5" type="radio"><b>库位分布</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-5" type="radio"><b>运行节点列表</b><span>答对了。右侧列表分别标出 A、B、C 和 D、E、F。</span></label><label class="option8"><input name="quiz8-5" type="radio"><b>运行节点</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．节点在线时，还要看哪项统计才能发现校验问题？</legend><label class="option8 ok8"><input name="quiz8-6" type="radio"><b>配置问题</b><span>答对了。图中列出 7 个配置问题，拓扑总览也标出校验失败。照片未展示具体原因。</span></label><label class="option8"><input name="quiz8-6" type="radio"><b>运行节点</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-6" type="radio"><b>仓库</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>03</span>设备连接</summary><img src="./images/a39c898596e109c1.png" id="panel8-device" loading="lazy" decoding="async" width="1280" height="720" alt="设备连接"><fieldset><legend>1．先找显示 3 / 3 的连接统计。</legend><label class="option8 ok8"><input name="quiz8-7" type="radio"><b>PLC 连接</b><span>答对了。这张卡汇总了画面中 PLC 的连接数。只反映拍照时的状态。</span></label><label class="option8"><input name="quiz8-7" type="radio"><b>协议版本</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-7" type="radio"><b>最近连接事件</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．在哪里看各项连接的概况？</legend><label class="option8"><input name="quiz8-8" type="radio"><b>点位诊断</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-8" type="radio"><b>命令与事件</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-8" type="radio"><b>连接总览</b><span>答对了。连接总览集中显示各设备的连接信息。设备在线仍需核对报警和现场条件。</span></label></fieldset><fieldset><legend>3．在左下方找出“库 PLC”这一项。</legend><label class="option8"><input name="quiz8-9" type="radio"><b>PLC 连接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-9" type="radio"><b>库 PLC</b><span>答对了。这张卡列出单项状态。实训只涉及读屏，不执行测试或搬运命令。</span></label><label class="option8"><input name="quiz8-9" type="radio"><b>工程维护搬运</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>04</span>出入库端</summary><img src="./images/90d69d91b7ad46a5.png" id="panel8-entry" loading="lazy" decoding="async" width="1280" height="720" alt="出入库端"><fieldset><legend>1．先找标有 A / B / C 的本机负责范围。</legend><label class="option8"><input name="quiz8-10" type="radio"><b>主控已连接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-10" type="radio"><b>负责区域</b><span>答对了。这台工控机画面显示 7 个工位。应按本机显示和现场分区核对。</span></label><label class="option8"><input name="quiz8-10" type="radio"><b>允许交接</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．示例任务指向 B 区 01，请点出对应的工位。</legend><label class="option8 ok8"><input name="quiz8-11" type="radio"><b>B 区 01</b><span>答对了。B 区在这张图的中间，01 在左侧。拍摄时未选中工位，选中框仅供练习。</span></label><label class="option8"><input name="quiz8-11" type="radio"><b>B 区 02</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-11" type="radio"><b>A 区 01</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．应在交接确认区的哪里读取箱体二维码？</legend><label class="option8"><input name="quiz8-12" type="radio"><b>箱码</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-12" type="radio"><b>提交交接</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-12" type="radio"><b>箱体二维码</b><span>答对了。看右侧扫码输入区。扫码后还要核对工位、箱码、药品及任务。图中未展示成功提交。</span></label></fieldset></details><details><summary><time>3 题</time><span>05</span>库存查询</summary><img src="./images/7bd797b984440051.png" id="panel8-stock" loading="lazy" decoding="async" width="1280" height="720" alt="库存查询"><fieldset><legend>1．用箱码查找记录，先点哪个输入区域？</legend><label class="option8"><input name="quiz8-13" type="radio"><b>检索</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-13" type="radio"><b>重置</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-13" type="radio"><b>箱码查询框</b><span>答对了。这里支持按箱码、药品、追溯码、拼音码或位置查找。</span></label></fieldset><fieldset><legend>2．选中 BOX-01 后，在哪里查看数量和当前位置？</legend><label class="option8"><input name="quiz8-14" type="radio"><b>有效库存箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-14" type="radio"><b>库存明细</b><span>答对了。示例明细为 8 盒，位于示例库位 01。批号和效期用横线表示，不能当作已核实。</span></label><label class="option8"><input name="quiz8-14" type="radio"><b>可用库位</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．要追查这箱药的位置变化，应该打开哪一页？</legend><label class="option8 ok8"><input name="quiz8-15" type="radio"><b>库存流水</b><span>答对了。库存流水用于复核变动。当前照片拍到了入口，未展示具体流水记录。</span></label><label class="option8"><input name="quiz8-15" type="radio"><b>库位视图</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-15" type="radio"><b>异常库位</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>06</span>异常与空结果</summary><img src="./images/2b87590ca5de9b7d.png" id="panel8-empty" loading="lazy" decoding="async" width="1280" height="720" alt="异常与空结果"><fieldset><legend>1．在哪里能看到本次检索没有匹配记录？</legend><label class="option8 ok8"><input name="quiz8-16" type="radio"><b>空列表</b><span>答对了。表格显示“暂无符合条件的数据”。可以先核对筛选条件。</span></label><label class="option8"><input name="quiz8-16" type="radio"><b>有效库存箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-16" type="radio"><b>箱码查询框</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．结果为空时，哪张卡片仍显示 3 项异常？</legend><label class="option8"><input name="quiz8-17" type="radio"><b>运输中箱数</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-17" type="radio"><b>可用库位</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-17" type="radio"><b>异常库存</b><span>答对了。异常库存为 3，锁定库位为 7。两项统计的对象不同。</span></label></fieldset><fieldset><legend>3．想进一步查看异常位置，应选哪个页签？</legend><label class="option8"><input name="quiz8-18" type="radio"><b>库存流水</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-18" type="radio"><b>异常库位</b><span>答对了。照片能确认异常库位入口。具体原因需要查对应的任务和记录。</span></label><label class="option8"><input name="quiz8-18" type="radio"><b>库存查询</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>07</span>发药机上药</summary><img src="./images/d2d5cf582ffa064a.png" id="panel8-load" loading="lazy" decoding="async" width="1280" height="720" alt="发药机上药"><fieldset><legend>1．发药机上药页，扫描结果显示在哪个输入区？</legend><label class="option8"><input name="quiz8-19" type="radio"><b>药品信息</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-19" type="radio"><b>追溯码输入区</b><span>答对了。顶部是药品追溯码扫描或输入区，下面另有药品信息区。</span></label><label class="option8"><input name="quiz8-19" type="radio"><b>小包装</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．要判断照片中的扫描是否成功，请点系统消息。</legend><label class="option8 ok8"><input name="quiz8-20" type="radio"><b>识别失败</b><span>答对了。消息提示识别失败，当前画面仅支持 20 位追溯码扫描。不能据此认定上架成功。</span></label><label class="option8"><input name="quiz8-20" type="radio"><b>立即上架</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-20" type="radio"><b>追溯码输入区</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．批号、效期和规格位于哪一块？</legend><label class="option8"><input name="quiz8-21" type="radio"><b>重置包装</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-21" type="radio"><b>补药单</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-21" type="radio"><b>药品信息</b><span>答对了。药品信息区集中列出这些字段，照片里尚未填入有效明细。</span></label></fieldset></details><details><summary><time>3 题</time><span>08</span>储位明细</summary><img src="./images/788cc7375fba08ba.png" id="panel8-slots" loading="lazy" decoding="async" width="1280" height="720" alt="储位明细"><fieldset><legend>1．要确认所查的范围，先看哪两个选择框？</legend><label class="option8"><input name="quiz8-22" type="radio"><b>储位药品数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-22" type="radio"><b>储位明细数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-22" type="radio"><b>单元和层号</b><span>答对了。图中选择了单元 3（南区）和第 31 层。</span></label></fieldset><fieldset><legend>2．想先看每列的名称、数量和状态，应看哪张表？</legend><label class="option8"><input name="quiz8-23" type="radio"><b>储位明细数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-23" type="radio"><b>储位药品数据</b><span>答对了。左表列出储位药品数据。这一页属于发药机。</span></label><label class="option8"><input name="quiz8-23" type="radio"><b>单元和层号</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．要查看某个储位的追溯码和有效期，应看哪里？</legend><label class="option8 ok8"><input name="quiz8-24" type="radio"><b>储位明细数据</b><span>答对了。右表是储位明细。照片提示先选储位，不能从这张图判断实际效期。</span></label><label class="option8"><input name="quiz8-24" type="radio"><b>储位药品数据</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-24" type="radio"><b>盘点</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>09</span>发药进度</summary><img src="./images/5af574fa5e587eba.png" id="panel8-progress" loading="lazy" decoding="async" width="1280" height="720" alt="发药进度"><fieldset><legend>1．当前进度中，哪里能看到等待处理的处方？</legend><label class="option8 ok8"><input name="quiz8-25" type="radio"><b>队列处方</b><span>答对了。左栏是队列处方。图中没有待发处方。</span></label><label class="option8"><input name="quiz8-25" type="radio"><b>当前处方明细</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-25" type="radio"><b>发药任务栏</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．在三栏中，哪一栏展示当前处方明细？</legend><label class="option8"><input name="quiz8-26" type="radio"><b>队列处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-26" type="radio"><b>发药任务栏</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-26" type="radio"><b>当前处方明细</b><span>答对了。中间一栏用于查看选中项。照片里尚未选中。</span></label></fieldset><fieldset><legend>3．在哪一栏能找到出药口、数量和状态列？</legend><label class="option8"><input name="quiz8-27" type="radio"><b>队列处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-27" type="radio"><b>发药任务栏</b><span>答对了。右栏为发药任务。照片只呈现空队列，无法确认具体发药结果。</span></label><label class="option8"><input name="quiz8-27" type="radio"><b>已完成</b><span>再看看图，试试另一个选项。</span></label></fieldset></details><details><summary><time>3 题</time><span>10</span>配药台</summary><img src="./images/22432d1d570164a6.png" id="panel8-disp" loading="lazy" decoding="async" width="1280" height="720" alt="配药台"><fieldset><legend>1．要分辨混发和直发窗口，先看哪一区域？</legend><label class="option8"><input name="quiz8-28" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-28" type="radio"><b>窗口列表</b><span>答对了。上方列表显示窗口及其类别，照片没有展示开关后的操作结果。</span></label><label class="option8"><input name="quiz8-28" type="radio"><b>直发处方</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>2．左侧哪个分类用于查看已经调配的处方？</legend><label class="option8 ok8"><input name="quiz8-29" type="radio"><b>已调配处方</b><span>答对了。已调配处方单独列出。画面中没有保留患者信息。</span></label><label class="option8"><input name="quiz8-29" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-29" type="radio"><b>直发处方</b><span>再看看图，试试另一个选项。</span></label></fieldset><fieldset><legend>3．在哪里可以找到规格、数量和发药单位？</legend><label class="option8"><input name="quiz8-30" type="radio"><b>窗口列表</b><span>再看看图，试试另一个选项。</span></label><label class="option8"><input name="quiz8-30" type="radio"><b>混发处方</b><span>再看看图，试试另一个选项。</span></label><label class="option8 ok8"><input name="quiz8-30" type="radio"><b>处方明细</b><span>答对了。右边的处方明细按字段显示。示例数据仅供辨认界面。</span></label></fieldset></details></div><p class="note8 foot8">界面明细为教学示例，不连接设备。实际操作以本单位审核的 SOP 为准。</p></section>
-<main class="wrap">
-<section id="player" aria-label="交互动画播放器">
-<div id="study"><div class="modes" role="group" aria-label="切换教学画面">
-<button id="footage" aria-pressed="true"><i data-i="play"></i>视频讲解</button>
-<button id="lab" aria-haspopup="dialog"><i data-i="target"></i>屏幕实训</button><button id="model" aria-pressed="false"><i data-i="box"></i>3D 演示</button>
-</div><small id="switchHint">随时切换，保留进度</small></div>
-<div id="theater" hidden>
-<div id="film"><canvas id="backupCanvas" width="1280" height="720" hidden></canvas></div>
-<div id="filmHot"></div><button id="tapPlay" aria-label="播放视频讲解"><span><i data-i="play"></i>播放视频</span></button>
-</div>
-<div id="stage">
-<div class="viewbar">
-<div class="modes" role="group" aria-label="观察模式">
-<button id="outer" aria-pressed="true"><i data-i="box"></i>外观</button>
-<button id="inside" aria-pressed="false"><i data-i="layers"></i>剖视</button>
-<button id="above" aria-pressed="false"><i data-i="top"></i>俯视</button>
-</div>
-<button id="focus" title="跟随当前讲解镜头" aria-pressed="true"><i data-i="target"></i><span>跟随讲解</span></button>
-</div>
-<div id="canvasWrap"><canvas id="scene" aria-label="可拖动旋转的库发一体机，使用方向键旋转，加减键缩放" tabindex="0"></canvas></div>
-<div id="pins"></div>
-<div id="demo" hidden><div id="demoHead"></div><div id="demoRows"></div></div>
-<div id="marker" hidden></div>
-<div id="tools">
-<button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
-<button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
-<button id="spin" title="自动环视" aria-label="自动环视" aria-pressed="false"><i data-i="orbit"></i></button>
-<button id="reset" title="恢复全景" aria-label="恢复全景"><i data-i="home"></i></button>
-</div>
-<div id="tip"><i data-i="hand"></i><span id="hint">拖动旋转，滚轮缩放，点选部件查看演示</span></div>
-<div id="compat" hidden>轻量模式</div>
-<div id="load">正在载入三维模型…</div>
-</div>
-<div class="console">
-<section id="audioBox" aria-label="旁白控制"><div id="audioButtons"><button id="startSound" class="primary">有声播放</button><button id="soundTest">试听开头</button><button id="changeSound">备用声音</button></div><div id="audioState" role="status"></div><button id="retryVideo" hidden>重试视频</button></section><div id="caption" aria-live="polite">
-<div><span id="counter"></span><strong id="key"></strong><button id="practice">本章自测</button><button id="detail"><i data-i="book"></i>步骤详解</button></div>
-<p id="line"></p>
-</div>
-<div class="track"><div class="rail"><span id="progress"></span></div><div id="marks"></div>
-<input type="range" id="seek" aria-label="拖动定位播放时间" value="0" min="0" step="0.1" max="120"></div>
-<div class="controls">
-<button id="play" class="primary" title="播放" aria-label="播放"><i data-i="play"></i></button>
-<button id="prev" title="上一步" aria-label="上一步"><i data-i="prev"></i></button>
-<button id="next" title="下一步" aria-label="下一步"><i data-i="next"></i></button>
-<time id="clock"></time><div class="space"></div>
-<button id="speed" title="切换速度" aria-label="切换速度">1×</button>
-<button id="voice" title="关闭旁白" aria-label="语音讲解" aria-pressed="false"><i data-i="mute"></i></button>
-<button id="expand" title="全屏查看" aria-label="全屏查看"><i data-i="expand"></i></button>
-</div>
-</div>
-</section>
-<aside>
-<div class="directory"><h2>课程目录</h2><span id="summary"></span></div>
-<div id="indexTabs"><button id="byTopic" aria-pressed="true">按章节</button><button id="byScreen" aria-pressed="false">按屏幕</button></div><div id="screenIndex" hidden></div><div id="chapters"></div>
-<div class="footer"><button id="all" class="primary"><i data-i="list"></i>从头播放全部</button></div>
-</aside>
-<p class="notice"><i data-i="info"></i>界面按实拍复原，明细为教学示例。仅供认知练习，不连接设备。实际操作以本单位审核的 SOP 为准。</p>
-</main>
-<dialog id="drill" aria-labelledby="labTitle">
- <div class="dhead"><div><strong id="labTitle">屏幕实训</strong><span id="labCount"></span></div><button id="dismiss" autofocus>返回课程 <i data-i="close"></i></button></div>
- <div id="pages" aria-label="选择实训画面"></div>
- <div class="dbody">
-  <div class="practiceScene">
-   <div id="toolbar"><strong id="sceneTitle"></strong><button id="compare" aria-pressed="false">看实拍</button><button id="zoom" aria-pressed="false">放大</button></div>
-   <div id="viewport"><div id="replica"><img id="replicaImg" alt="" draggable="false"><div id="zones"></div></div><div id="evidence" hidden></div></div>
-   <div id="scope">按照片复原 · 明细为教学示例 · 不连接设备</div>
-  </div>
-  <section id="taskBox">
-   <div class="taskTop"><span id="taskNum"></span><button id="revisit">从头练</button></div>
-   <h2 id="goal"></h2>
-   <p class="direction">点画面中的位置，或选择下方名称。</p>
-   <div id="choices"></div>
-   <div role="status" id="feedback"></div>
-   <button class="primary" id="advance">显示位置</button>
-   <button id="watch"><i data-i="play"></i>看本页讲解</button>
-  </section>
+<main>
+ <header><div class="brand">
+ <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 33 10v16L18 34 3 26V10Zm0 16v16M3 10l15 8 15-8M10 6l15 8v6"/><path d="M8 20l5 3m-2.5-4.5v6" stroke="#fff"/></svg>
+ <div><h1>一张处方，两台发药机</h1><small>门诊药房　/　三维教学示意 · V13</small></div></div>
+ <label id="jump" hidden><span>镜头<i style="font-style:normal">目录</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg><select id="shots" aria-label="跳到指定镜头"><option value="" disabled selected>选择镜头</option></select></label>
+ <button id="mode" hidden>看视频</button></header>
+ <nav aria-label="跳到流程环节">
+ <button aria-current="true"><span>01</span>二级库补药</button><button><span>02</span><b>机械手发药<em>机</em></b></button><button><span>03</span><b>快速发药<em>机</em></b></button><button><span>04</span>配药台复核</button><button><span>05</span>窗口发药</button>
+ </nav>
+ <section id="stage" aria-label="门诊药房三维全流程">
+ <canvas id="model" hidden aria-label="三维模型，拖动可旋转，双指可缩放"></canvas>
+ <video id="video" playsinline webkit-playsinline x5-playsinline controls preload="none" poster="data:image/jpeg;base64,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" src="./v13/lesson-2a4751a3fb.mp4">请用浏览器或视频播放器查看。</video>
+ <div id="overlay" hidden>
+ <div id="tag">药房全景</div><div id="notice" hidden>内部动作原理示意</div><div id="rx" hidden></div>
+ <div id="hint">拖动旋转　·　滚轮缩放</div>
+ <div id="tools">
+ <button aria-label="放大" id="plus"><svg viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></svg></button>
+ <button aria-label="缩小" id="minus"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+ <button id="home"><svg viewBox="0 0 24 24"><path d="M3 7v5h5M3 12a9 9 0 1 1 3 7"/></svg>跟随镜头</button>
+ </div></div>
+ <button id="start3d" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></svg>播放讲解</button>
+ <div id="note" role="status" hidden></div>
+ </section>
+ <p id="caption" hidden></p>
+ <div id="bar" hidden>
+ <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" fill="currentColor" d="M6 4L20 12 6 20Z"/></svg><span>播放讲解</span></button>
+ <button id="replay" aria-label="回到开头" title="回到开头"><svg viewBox="0 0 24 24"><path d="M5 5v14m14 0L8 12l11-7Z"/></svg></button>
+ <input type="range" id="seek" min="0" max="228.79166666666666" value="0" step=".025" aria-label="播放进度">
+ <time id="clock">00:00 / 03:49</time>
+ <select id="speed" aria-label="播放速度"><option value=".5">0.5 倍</option><option value=".75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select>
+ <button id="sound" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+ <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
  </div>
-</dialog>
-
-<dialog id="overlay"><div class="modal">
-<button id="close" aria-label="关闭"><i data-i="close"></i></button>
-
-<section id="manual" hidden>
-<h2 id="topic"></h2><h3 id="subtopic"></h3><p id="full"></p><h3>观察要点</h3><p id="extra"></p><p id="ref"></p>
-<button id="replay" class="primary">重看这一步</button>
-</section>
-<section id="review" hidden>
-<h2 id="reviewTitle"></h2><h3 id="ask"></h3>
-<div id="answers"></div>
-<div aria-live="polite"><p id="result"></p><p id="basis"></p></div>
-<button id="returnToStep" class="primary">回看相关步骤</button>
-</section>
-<section id="guide" hidden>
-<h2>怎样查看这台设备</h2>
-<h3>按屏幕学习</h3><p>点目录的“按屏幕”可跳到指定页面的讲解。点视频中的菜单、输入框或明细区可直接进入识图练习。点“屏幕实训”可自由切换十个页面。做题时可放大或查看实拍局部，退出后回到原进度。</p><h3>先认实物，再看动作</h3><p>“视频讲解”用现场照片和动态标记介绍设备，屏显和运动路径为教学示意。点“3D 演示”可在同一进度查看机构运动、旋转和缩放。再点“视频讲解”回到视频。</p>
-<h3>点选部件</h3><p>点模型上的标签或设备部件，就能播放对应章节。点目录中的步骤可以直接跳到该段。</p>
-<h3>控制画面</h3><p>拖动旋转，双指捏合或滚轮缩放。双指平移，电脑上用右键拖动平移。点“剖视”查看料箱和升降机构。</p>
-<h3>随时介入</h3><p>拖动时间轴会暂停，点播放从这里继续。手动调整视角后，点右上角的取景按钮可恢复跟随讲解。空格键可以播放或暂停。</p>
-<h3>视频声音</h3><p>点“播放视频”开始，或点“试听开头”听第一句。没有声音时点“备用声音”，课件会改用另一种播放方式。若两种都无声，请在播放时检查媒体音量和蓝牙输出，或用手机系统浏览器打开本页。备用声音可能需要几秒钟来解码。</p><h3>手机观看</h3><p>用浏览器打开本页，横屏并点全屏按钮可放大画面。课件已内置普通话旁白与字幕。点击播放即可听到讲解。切换到三维演示时，旁白会继续播放。点扬声器图标可静音或恢复。</p>
-</section>
-</div></dialog>
-<div id="toast" role="status" hidden></div>
-
-<script src="./course.js?v=9.2"></script></body></html>
+ <audio id="audio" preload="metadata" src="./v13/voice-d1e3fe49d8.m4a"></audio>
+</main>
+<script data-scene="./v13/scene-6d9315196e.js">(()=>{var l=[{view:"start",page:"0",key:"一张处方，两台发药机",start:0,tags:["药房全景","锁定橙色药盒"],text:["同一张处方里的两种药，分别从两台发药机出来，怎样才能送到同一位患者手里？","先看二级库的货架。蓝色料箱里，有一盒橙色标记的药品。"],i:0,cues:[{start:0,end:9.333333333333334,lo:0,hi:1,tag:"药房全景",text:"同一张处方里的两种药，分别从两台发药机出来，怎样才能送到同一位患者手里？"},{start:9.333333333333334,end:17.625,lo:1,hi:1.49,tag:"窗口交接",text:"二级库正面，六组交接窗口从左到右排列。蓝色料箱存放在货架上。"},{start:17.625,end:24.708333333333332,lo:1.49,hi:2,tag:"锁定橙色药盒",text:"先看二级库的货架。蓝色料箱里，有一盒橙色标记的药品。"}],split:9.333333333333334,end:24.708333333333332,duration:24.708333333333332},{view:"take",page:"0",key:"二级库取箱",start:24.708333333333332,tags:["对准货位","取出料箱"],text:["收到补药任务，升降机构沿着通道移动，对准目标货位。","托盘把蓝色料箱拉出货架，再把它送到补药接口。"],i:1,cues:[{start:24.708333333333332,end:31.458333333333332,lo:2,hi:3,tag:"对准货位",text:"收到补药任务，升降机构沿着通道移动，对准目标货位。"},{start:31.458333333333332,end:37.625,lo:3,hi:4,tag:"取出料箱",text:"托盘把蓝色料箱拉出货架，再把它送到补药接口。"}],split:31.458333333333332,end:37.625,duration:12.916666666666668},{view:"supply",page:"0",key:"补入机械手发药机",start:37.625,tags:["料箱输送","补药入位"],text:["料箱沿着滚轮向前移动，来到发药机的补药区。","补药机构取出橙色药盒，放进机械手发药机的储位。空箱沿原路返回。"],i:2,cues:[{start:37.625,end:46.208333333333336,lo:4,hi:4.31,tag:"分格存放",text:"调配区一侧是智能存取区。白色分格内摆放药品，格口前方贴着标签。"},{start:46.208333333333336,end:53.666666666666664,lo:4.31,hi:4.61,tag:"屏幕与扫码器",text:"看中间的操作屏，再向下看。黑色扫码器就放在操作台上。"},{start:53.666666666666664,end:59.25,lo:4.61,hi:5,tag:"料箱输送",text:"料箱沿着滚轮向前移动，来到发药机的补药区。"},{start:59.25,end:67.625,lo:5,hi:6,tag:"补药入位",text:"补药机构取出橙色药盒，放进机械手发药机的储位。空箱沿原路返回。"}],split:59.25,end:67.625,duration:30},{view:"pick",page:"1",key:"机械手发药机",start:67.625,tags:["分配出药任务","机械手取药"],text:["稍后，四号窗口收到一张示例处方。两种药各一盒，由两台发药机分别出药。","机械手对准储位，取出橙色药盒，送到上方的出药口。"],i:3,cues:[{start:67.625,end:76.20833333333333,lo:6,hi:7,tag:"分配出药任务",text:"稍后，四号窗口收到一张示例处方。两种药各一盒，由两台发药机分别出药。"},{start:76.20833333333333,end:83.29166666666667,lo:7,hi:8,tag:"机械手取药",text:"机械手对准储位，取出橙色药盒，送到上方的出药口。"}],split:76.20833333333333,end:83.29166666666667,duration:15.666666666666671},{view:"ride",page:"1",key:"橙色药盒入篮",start:83.29166666666667,tags:["橙盒上输送线","第一盒入篮"],text:["药盒从出药口进入高空输送线，转过弯道，来到配药台上方。","橙色药盒沿着螺旋滑道落入四号药篮。处方还有一种药，药篮留在原位等待。"],i:4,cues:[{start:83.29166666666667,end:90.33333333333333,lo:8,hi:9,tag:"橙盒上输送线",text:"药盒从出药口进入高空输送线，转过弯道，来到配药台上方。"},{start:90.33333333333333,end:99.20833333333333,lo:9,hi:10,tag:"第一盒入篮",text:"橙色药盒沿着螺旋滑道落入四号药篮。处方还有一种药，药篮留在原位等待。"}],split:90.33333333333333,end:99.20833333333333,duration:15.916666666666657},{view:"locate",page:"2",key:"快速发药机",start:99.20833333333333,tags:["回看另一条出药路线","定位出药药道"],text:["同一张处方里的第二种药，来自左侧的快速发药机。我们顺着输送线回去看。","透过剖面，可以看到药盒沿着药道排成一列。亮起的指示灯，标出了这次要出药的药道。"],i:5,cues:[{start:99.20833333333333,end:107.91666666666667,lo:10,hi:11,tag:"回看另一条出药路线",text:"同一张处方里的第二种药，来自左侧的快速发药机。我们顺着输送线回去看。"},{start:107.91666666666667,end:117.5,lo:11,hi:11.26,tag:"上药端",text:"快速发药机的上药端设有操作屏、控制面板和扫码器，旁边是嵌入式高速发药区。"},{start:117.5,end:126.95833333333333,lo:11.26,hi:12,tag:"定位出药药道",text:"透过剖面，可以看到药盒沿着药道排成一列。亮起的指示灯，标出了这次要出药的药道。"}],split:107.91666666666667,end:126.95833333333333,duration:27.75},{view:"release",page:"2",key:"快速发药机出药",start:126.95833333333333,tags:["单盒出药","接药与提升"],text:["这次只需要一盒。药道前端放出第一盒紫色药品，后面的药盒留在药道内。","紫色药盒移到接药台，随平台升到出药口，再转入上方的输送线。"],i:6,cues:[{start:126.95833333333333,end:135.5,lo:12,hi:13,tag:"单盒出药",text:"这次只需要一盒。药道前端放出第一盒紫色药品，后面的药盒留在药道内。"},{start:135.5,end:143.625,lo:13,hi:14,tag:"接药与提升",text:"紫色药盒移到接药台，随平台升到出药口，再转入上方的输送线。"}],split:135.5,end:143.625,duration:16.66666666666667},{view:"merge",page:"2",key:"两路汇合",start:143.625,tags:["紫盒上输送线","两盒到齐"],text:["跟着紫色药盒，沿着输送线经过两台发药机，来到配药台上方的同一条滑道。","紫色药盒滑入四号药篮。现在，两台发药机送出的药品都到齐了，可以开始复核。"],i:7,cues:[{start:143.625,end:152.45833333333334,lo:14,hi:15,tag:"紫盒上输送线",text:"跟着紫色药盒，沿着输送线经过两台发药机，来到配药台上方的同一条滑道。"},{start:152.45833333333334,end:161.79166666666666,lo:15,hi:16,tag:"两盒到齐",text:"紫色药盒滑入四号药篮。现在，两台发药机送出的药品都到齐了，可以开始复核。"}],split:152.45833333333334,end:161.79166666666666,duration:18.166666666666657},{view:"check",page:"3",key:"配药台逐盒复核",start:161.79166666666666,tags:["复核橙盒","复核紫盒"],text:["配药药师先拿起橙色药盒，扫描条码，对照处方核对药品名称、规格和数量，再放回篮内。","接着拿起紫色药盒，扫码后逐项核对。两种药各一盒，和处方明细一致。"],i:8,cues:[{start:161.79166666666666,end:170.58333333333334,lo:16,hi:16.062,tag:"窗口列表",text:"接药篮旁边是配药台。屏幕上方排列着六个窗口，左侧可以切换处方类别。"},{start:170.58333333333334,end:180.83333333333334,lo:16.062,hi:17,tag:"复核橙盒",text:"配药药师先拿起橙色药盒，扫描条码，对照处方核对药品名称、规格和数量，再放回篮内。"},{start:180.83333333333334,end:189.875,lo:17,hi:18,tag:"复核紫盒",text:"接着拿起紫色药盒，扫码后逐项核对。两种药各一盒，和处方明细一致。"}],split:180.83333333333334,end:189.875,duration:28.083333333333343},{view:"transfer",page:"3",key:"药篮送达窗口",start:189.875,tags:["确认两项复核结果","整篮传送"],text:["两项都核对完毕，药师确认复核结果，再确认药篮要送往四号窗口。","两盒药装在同一只药篮里，沿传送轨道移动，停在四号窗口药师身旁。"],i:9,cues:[{start:189.875,end:198.08333333333334,lo:18,hi:19,tag:"确认两项复核结果",text:"两项都核对完毕，药师确认复核结果，再确认药篮要送往四号窗口。"},{start:198.08333333333334,end:205.41666666666666,lo:19,hi:19.18,tag:"传送轨道",text:"再看窗口下方。这里有独立的传送轨道，药篮沿着轨道移动。"},{start:205.41666666666666,end:213.70833333333334,lo:19.18,hi:20,tag:"整篮传送",text:"两盒药装在同一只药篮里，沿传送轨道移动，停在四号窗口药师身旁。"}],split:198.08333333333334,end:213.70833333333334,duration:23.833333333333343},{view:"give",page:"4",key:"窗口发药",start:213.70833333333334,tags:["窗口核对","当面交付"],text:["窗口药师取出两盒药，核对取药人信息，再次确认处方和实物一致。","药师向患者交代用药注意事项，将两盒药一并交到患者手中。"],i:10,cues:[{start:213.70833333333334,end:221.79166666666666,lo:20,hi:21,tag:"窗口核对",text:"窗口药师取出两盒药，核对取药人信息，再次确认处方和实物一致。"},{start:221.79166666666666,end:228.79166666666666,lo:21,hi:22,tag:"当面交付",text:"药师向患者交代用药注意事项，将两盒药一并交到患者手中。"}],split:221.79166666666666,end:228.79166666666666,duration:15.083333333333314}];var p=l[l.length-1].end,B=document.currentScript.dataset.scene;function N(t){let e=l.find(h=>t<h.end)||l[l.length-1],i=+(t>=e.split);return{s:e,k:i,b:2*e.i+i,tag:e.tags[i],focus:0,status:""}}var a=t=>document.getElementById(t),d=a("audio"),o=a("video"),r=a("model"),z=a("stage"),X=[...document.querySelectorAll("nav button")],k=()=>({zoom:1,yaw:0,pitch:0,web:!0,free:!1}),s=k(),c,n=o,F=0,H=-1,Y,T=!1,D=0,m=new WeakMap;function x(t){var e,i;return(i=(e=m.get(t))!=null?e:t.currentTime)!=null?i:0}function O(){clearTimeout(D);let t=n;D=setTimeout(()=>{t!==n||n.paused||n.readyState>=3||v(n===o&&c?"正在缓冲，点右上角「进入互动 3D」可节省流量。":"正在缓冲，请稍候。")},3500)}var v=t=>{clearTimeout(Y),a("note").innerText=t,a("note").hidden=!1,Y=setTimeout(()=>{a("note").hidden=!0},3400)};function A(t){return[Math.floor(t/60),Math.floor(t%60)].map(e=>String(e).padStart(2,"0")).join(":")}function C(){let t=n.muted,e=n.paused;a("start3d").hidden=T||!e||x(n)>.07||n===d,a("sound").setAttribute("aria-label",t?"打开声音":"静音"),a("waves").setAttribute("d",t?"M16 9l6 6m0-6l-6 6":"M16 8q4 4 0 8m3-11q7 7 0 14"),a("symbol").setAttribute("d",e?"M6 4L20 12 6 20Z":"M5 5H9V19H5ZM15 5H19V19H15Z"),a("play").lastChild.textContent=e?n.ended?"重新播放":n.currentTime<.06?"播放讲解":"继续播放":"暂停",!e&&n.readyState>=2&&(a("note").hidden=!0)}function g(t=!1){let e=Math.min(p,x(n));if(!t&&Math.abs(e-H)<1/32)return;H=e;let i;if(n===d)try{i=c(e,s)}catch{c=null,L(),v("已切换到视频播放。");return}else i=N(e);let{s:h,k:M,b}=i;X.forEach((R,V)=>R.setAttribute("aria-current",String(V===+h.page))),a("tag").textContent=i.tag,a("tag").style.setProperty("--ink",["#ee651c","#7340dc","#149083"][i.focus]),a("notice").hidden=!(b>=11.26&&b<14||b>=5.69&&b<6.49),a("rx").hidden=!i.status,a("rx").textContent="04 窗口 · "+i.status,a("caption").textContent=h.text[M],a("seek").value=e,a("clock").textContent=A(e>p-.09?Math.ceil(p):e)+" / "+A(Math.ceil(p))}function I(){if(n===d){let t=z.clientWidth,e=z.clientHeight;if(t<2||e<2)return;let i=Math.min(2,devicePixelRatio,1750/t,1450/e,Math.sqrt(144e4/(t*e)));r.width=Math.round(t*i),r.height=Math.round(e*i)}g(!0)}function E(){let t=n===o;r.hidden=a("overlay").hidden=a("caption").hidden=t,o.hidden=!t,o.controls=!1,a("mode").hidden=!c,a("mode").textContent=t?"进入互动 3D":"看视频",a("bar").hidden=!1,a("hint").textContent=navigator.maxTouchPoints?"拖动旋转　·　双指缩放":"拖动旋转　·　滚轮缩放",document.documentElement.requestFullscreen||(a("full").hidden=!0),C(),I()}function Z(){cancelAnimationFrame(F),g(),n.paused||(F=requestAnimationFrame(Z))}function w(){if(T=!0,a("start3d").hidden=!0,n.error){let t=x(n);n.load(),u(t)}O(),x(n)>=p-.06&&(s=k(),n.currentTime=0),n.playbackRate=+a("speed").value,n.play().catch(t=>{t.name!=="AbortError"&&v("请再点一次播放，或切换到视频模式。")})}function S(){n.paused?w():n.pause()}function u(t,e=!1){e&&(s=k());let i=Math.max(0,Math.min(t,p));n.readyState===0?m.set(n,i):m.delete(n),n.currentTime=i,C(),g(!0)}function L(){let t=x(n),e=!n.paused,i=n.muted;n.pause(),n=n===o?d:o,n.muted=i,s=k(),E(),u(t),e&&w()}for(let t of[d,o]){t.addEventListener("loadedmetadata",()=>{if(m.has(t)){let e=m.get(t);m.delete(t),Math.abs(t.currentTime-e)>.07&&(t.currentTime=e)}}),t.addEventListener("waiting",()=>{t===n&&O()}),t.addEventListener("error",()=>{t===n&&(t===d&&!o.error?(L(),v("讲解音频无法读取，已切换到视频。")):v(c?"下载中断，可点击播放重试或切换模式。":"下载中断，点播放可重试。"))});for(let e of["play","playing","pause","ended","seeked","loadedmetadata","volumechange"])t.addEventListener(e,()=>{t===n&&(C(),g(!0),Z())})}var U=l.flatMap(t=>t.cues),$=[[0,"药房全景"],[1,"交接窗口与管理屏"],[1.881,"二级库双侧货架"],[3,"蓝箱出库"],[4,"智能存取柜"],[4.61,"滚轮输送"],[5,"吸头取盒与侧带补药"],[6.49,"发药机内部巷道"],[7,"机械手取药"],[8,"高空输送"],[9,"螺旋滑道落篮"],[10.21,"输送外罩与工作站"],[11,"快速机上药端"],[11.26,"查找药道"],[12,"单盒放药"],[13,"接药台提升"],[14,"两路输送汇合"],[15,"两盒到齐"],[16,"配药台与窗口列表"],[16.062,"橙盒扫码复核"],[17,"紫盒扫码复核"],[19,"窗口传送轨道"],[19.18,"整篮传送"],[20,"窗口核对与交付"]];for(let[t,e]of $){let i=U.find(M=>M.lo<=t&&t<M.hi),h=i.start+(t-i.lo)/(i.hi-i.lo)*(i.end-i.start);a("shots").add(new Option(A(h)+"　"+e,h))}a("jump").hidden=!1;a("shots").onchange=t=>{let e=Number(t.target.value);t.target.selectedIndex=0,u(e+.015,!0),w()};a("start3d").onclick=w;a("mode").onclick=L;a("play").onclick=S;o.onclick=S;a("seek").max=p;a("seek").oninput=t=>u(+t.target.value,!0);a("replay").onclick=()=>u(0,!0);a("speed").onchange=t=>n.playbackRate=+t.target.value;a("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();a("sound").onclick=()=>{n.muted=!n.muted,C()};X.forEach((t,e)=>t.onclick=()=>{u(l.find(i=>+i.page===e).start,!0),w()});function j(){s=k(),g(!0)}function q(t){s.free=!0,s.zoom=Math.min(2.2,Math.max(.44,s.zoom*t)),g(!0)}a("plus").onclick=()=>q(.8);a("minus").onclick=()=>q(1.25);a("home").onclick=j;r.addEventListener("wheel",t=>{t.preventDefault(),q(Math.exp(t.deltaY*.0015))},{passive:!1});var f=new Map,P=()=>{let[t,e]=f.values();return Math.hypot(t.clientX-e.clientX,t.clientY-e.clientY)};r.onpointerdown=t=>{r.setPointerCapture(t.pointerId),f.set(t.pointerId,t)};r.onpointermove=t=>{let e=f.get(t.pointerId);if(!e)return;let i=f.size===2?P():0;if(f.set(t.pointerId,t),i>0){q(i/Math.max(P(),1));return}s.yaw-=(t.clientX-e.clientX)*.006,s.pitch=Math.max(-1,Math.min(1,s.pitch+(t.clientY-e.clientY)*.005)),s.free=!0,g(!0)};r.onlostpointercapture=r.onpointerup=r.onpointercancel=t=>f.delete(t.pointerId);r.ondblclick=j;document.addEventListener("keydown",t=>{t.target.matches("input,select,button")||(t.key===" "&&(t.preventDefault(),S()),t.key==="ArrowLeft"&&u(n.currentTime-5,!0),t.key==="ArrowRight"&&u(n.currentTime+5,!0))});E();window.addEventListener("resize",I);window.ResizeObserver&&new ResizeObserver(I).observe(z);var y=document.createElement("script");y.async=!0;y.src=B;y.onload=()=>{let t=()=>{try{c=window.iw2Studio(r),!T&&o.paused&&x(o)<.07&&!d.error?(n=d,d.muted=o.muted,E()):a("mode").hidden=!1}catch(e){console.warn("Interactive view unavailable",e),c=null,n=o,E()}};T&&window.requestIdleCallback?requestIdleCallback(t,{timeout:1500}):setTimeout(t,0)};y.onerror=()=>v("已启用视频播放，可使用镜头目录。");document.head.appendChild(y);r.addEventListener("webglcontextlost",()=>{c=null,n===d&&L(),a("mode").hidden=!0});})();
+</script>
+</body></html>
